@@ -46,14 +46,14 @@ Os IDs de passo MUST NOT mudar depois de publicados.
 
 ### Requirement: Avanço automático pela área
 
-O motor do guia MUST avançar para o próximo passo quando o `area_id` atual for o alvo do passo seguinte. A busca olha até 8 passos à frente, para tolerar atalhos, o que dá ao jogador uma janela de busca à frente. Uma ação manual do jogador (avançar ou voltar) MUST ter prioridade sobre o avanço automático por 2 s. Voltar à cidade, a um checkpoint ou reaparecer após a morte MUST NOT retroceder o guia.
+O motor do guia MUST avançar para o próximo passo quando o `area_id` atual for o alvo do passo seguinte. A busca olha até 8 passos à frente, para tolerar atalhos, o que dá ao jogador uma janela de busca à frente. Uma ação manual do jogador (avançar ou voltar) MUST ter prioridade sobre o avanço automático por 2 s. Voltar à cidade, a um checkpoint ou reaparecer após a morte MUST NOT retroceder o guia. Voltar a uma área de campanha que o guia já passou (até 8 passos atrás) MUST levar o guia de volta ao passo dela, exceto em cidades e hubs (áreas usadas por mais de um passo). Revisto com o autor em 2026-12-03.
 
 #### Scenario: Entrou na área do próximo passo
 
 - **WHEN** o passo atual pede "vá para Grelwood" e chega `AreaChanged("g1_4")`
 - **THEN** o passo de Grelwood vira o atual, e o HUD atualiza em até 1 frame após o evento
 
-Cidades e áreas revisitadas (hubs) MUST avançar o guia só quando forem o próximo passo, nunca pulando passos. Um passo com recompensa que foi pulado MUST aparecer como "perdido". O aviso MUST sumir se o jogador entrar nessa área depois.
+Cidades e áreas revisitadas (hubs) MUST avançar o guia só quando forem o próximo passo, nunca pulando passos. O HUD MUST NOT listar recompensas "perdidas": o log não diz se o jogador pegou a recompensa, e o aviso errava (decisão do autor em 2026-12-03). A recompensa permanente aparece só no passo da área que a dá.
 
 #### Scenario: Morreu e reapareceu
 
@@ -65,15 +65,15 @@ Cidades e áreas revisitadas (hubs) MUST avançar o guia só quando forem o pró
 - **WHEN** o jogador volta a Jungle Ruins (já visitada) para ir a outra área
 - **THEN** o guia não salta para o próximo passo de Jungle Ruins
 
-#### Scenario: Rota em outra ordem
+#### Scenario: Voltou a uma área já passada
 
-- **WHEN** o jogador faz Azak Bog antes do Temple of Chaos
-- **THEN** o Temple of Chaos fica como "perdido" até o jogador entrar nele
+- **WHEN** o guia está em The Grim Tangle e chega `AreaChanged("g1_4")` (The Grelwood)
+- **THEN** o passo de Grelwood volta a ser o atual, e entrar de novo em Grim Tangle avança o guia até ela
 
 #### Scenario: Campanha real
 
 - **WHEN** a campanha gravada num `Client.txt` real é reproduzida (`examples/replay_guide.rs`)
-- **THEN** o guia acompanha os atos sem travar, e só sobram como "perdidas" as recompensas que o jogador realmente não fez
+- **THEN** o guia acompanha os atos sem travar, inclusive quando o jogador volta a uma área
 
 ### Requirement: Recompensas importantes destacadas
 

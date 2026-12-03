@@ -213,7 +213,9 @@ impl GuideEngine {
         !(s.tags.contains(&Tag::Optional) && !self.settings.show_optionals && !s.is_important())
     }
 
-    /// Call on every `AreaChanged` that is not `initial`. Never moves backwards.
+    /// Call on every `AreaChanged` that is not `initial`. Moves forward to the area's step (up to
+    /// [`LOOKAHEAD`] steps), or back to it when the player returned to an area the guide already
+    /// passed (towns excepted).
     pub fn on_area(&mut self, area_id: &str, now_ms: u64) -> Option<Advance> {
         if std::mem::take(&mut self.respawn_pending) {
             return None;
@@ -234,9 +236,12 @@ impl GuideEngine {
             .filter(|&i| self.is_visible(i))
             .take(LOOKAHEAD)
             .collect();
-        let pos = candidates
+        let Some(pos) = candidates
             .iter()
-            .position(|&i| self.steps[i].is_at(area_id))?;
+            .position(|&i| self.steps[i].is_at(area_id))
+        else {
+            return self.back_to(area_id);
+        };
         let to = candidates[pos];
         // Towns and hubs (areas the route passes through more than once) only advance when they
         // are the very next step. Measured on a real campaign: an early trip to town jumped over
@@ -258,6 +263,28 @@ impl GuideEngine {
             from,
             to,
             skipped_important,
+        })
+    }
+
+    /// The player is in an area the guide already passed (e.g. went back to Grelwood from the
+    /// Grim Tangle): show that area's step again. Only the last [`LOOKAHEAD`] visible steps are
+    /// searched, so walking on reaches the step the player left. Towns and hubs (areas of more
+    /// than one step) never pull the guide back: the player passes through them all the time.
+    fn back_to(&mut self, area_id: &str) -> Option<Advance> {
+        let to = (0..self.current)
+            .rev()
+            .filter(|&i| self.is_visible(i))
+            .take(LOOKAHEAD)
+            .find(|&i| self.steps[i].is_at(area_id))?;
+        let hub = self.steps.iter().filter(|s| s.is_at(area_id)).count() > 1;
+        if self.steps[to].town || hub {
+            return None;
+        }
+        let from = std::mem::replace(&mut self.current, to);
+        Some(Advance {
+            from,
+            to,
+            skipped_important: Vec::new(),
         })
     }
 
@@ -437,9 +464,12 @@ mod tests {
         e.on_area("g1_town", 0);
         e.on_area("g1_4", 0); // skips s2 (important)
         assert_eq!(e.missed().count(), 1);
-        assert!(e.on_area("g1_2", 0).is_none(), "behind: no move");
+        assert_eq!(
+            e.on_area("g1_2", 0).unwrap().to,
+            2,
+            "behind: back to its step"
+        );
         assert_eq!(e.missed().count(), 0, "but it was done after all");
-        assert_eq!(e.current().unwrap().id, "s4");
     }
 
     fn engine() -> GuideEngine {
@@ -470,17 +500,23 @@ mod tests {
     }
 
     #[test]
-    fn never_goes_backwards() {
+    fn goes_back_to_a_passed_area_but_not_to_town() {
         let mut e = engine();
         e.on_area("g1_town", 0);
         e.on_area("g1_2", 0);
         e.on_area("g1_4", 0);
-        assert_eq!(e.current().unwrap().id, "s4");
-        // Back to Clearfell (behind): stays.
-        assert!(e.on_area("g1_2", 0).is_none());
-        assert_eq!(e.current().unwrap().id, "s4");
-        // Town again: it is the next step (s5), so it advances.
+        e.on_area("g1_town", 0); // s5
+        assert_eq!(e.current().unwrap().id, "s5");
+        // Back to Grelwood (behind, a single step): the guide follows.
+        assert_eq!(e.on_area("g1_4", 0).unwrap().to, 4);
+        // Town again: it is the next step, so it advances; the earlier town step never wins.
         assert_eq!(e.on_area("g1_town", 0).unwrap().to, 5);
+        e.on_area("g1_5", 0); // s6
+        assert!(e.on_area("g1_town", 0).is_none(), "town behind: stays");
+        assert_eq!(e.current().unwrap().id, "s6");
+        // Walking on after going back reaches the step the player left.
+        e.on_area("g1_4", 0);
+        assert_eq!(e.on_area("g1_5", 0).unwrap().to, 6);
     }
 
     #[test]

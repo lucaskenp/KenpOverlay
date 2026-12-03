@@ -155,13 +155,6 @@ fn draw_current(ui: &mut egui::Ui, view: &HudView, step: &StepView, xp: Option<&
                 .size(13.0),
         );
     }
-    if !view.missed.is_empty() {
-        ui.add_space(2.0);
-        ui.label(RichText::new("Pendente:").color(WARN).size(12.0));
-        for m in view.missed.iter().take(3) {
-            ui.label(RichText::new(format!("· {m}")).color(REWARD).size(12.0));
-        }
-    }
     if !view.upcoming.is_empty() {
         ui.add_space(4.0);
         ui.separator();

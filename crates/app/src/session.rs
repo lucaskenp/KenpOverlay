@@ -2,7 +2,8 @@
 //! No window or OS code here, so it is fully testable.
 //!
 //! Governing: SPEC-0001 (state from the log, `initial` lines do not alert),
-//! SPEC-0002 (guide engine, per-character progress, level warning, missed rewards).
+//! SPEC-0002 (guide engine, per-character progress, level warning; rewards only on the step of
+//! their area).
 
 use std::collections::BTreeSet;
 
@@ -21,7 +22,6 @@ pub struct HudView {
     pub character: Option<String>,
     pub current: Option<StepView>,
     pub upcoming: Vec<StepView>,
-    pub missed: Vec<String>,
     pub level_gap: Option<f32>,
     /// Experience band for the current area (none in towns, hideouts or before the log is read).
     pub xp: Option<XpView>,
@@ -243,7 +243,6 @@ impl Session {
                 .into_iter()
                 .map(|s| self.step_view(s))
                 .collect(),
-            missed: self.engine.missed().map(|s| self.short_title(s)).collect(),
             level_gap,
             xp: self.xp_view(),
         }
@@ -305,19 +304,6 @@ impl Session {
                 })
                 .collect(),
             important: s.is_important(),
-        }
-    }
-
-    fn short_title(&self, s: &Step) -> String {
-        let rewards: Vec<String> = s
-            .rewards()
-            .filter(|r| r.kind.is_permanent())
-            .map(|r| reward_label(&r.kind))
-            .collect();
-        if rewards.is_empty() {
-            self.area_name(s)
-        } else {
-            format!("{}: {}", self.area_name(s), rewards.join(", "))
         }
     }
 }
