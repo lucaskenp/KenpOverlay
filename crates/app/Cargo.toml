@@ -1,0 +1,23 @@
+[package]
+name = "kenp-overlay"
+description = "KenpOverlay: overlay for Path of Exile 2 (campaign HUD and settings menu)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "kenp-overlay"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tray-icon = "0.28.0"
+vibe-core.workspace = true
+vibe-data.workspace = true
+vibe-platform.workspace = true
+
+[lints]
+workspace = true

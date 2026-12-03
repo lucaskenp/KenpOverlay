@@ -1,0 +1,168 @@
+{
+  "act": 4,
+  "patch": "0.5",
+  "status": "draft: fatos de domistae (0.5.5) cruzados com dados do Guia do Exilado. Divergência: o +2 do Trial of the Ancestors aparece em Halls of the Dead nos dados do Guia do Exilado. Conferir no jogo e revisar na 1.0",
+  "steps": [
+    {
+      "id": "a4-kingsmarch",
+      "area": "g4_town",
+      "tasks": [
+        { "pt": "Fale com Doryani e Alva", "en": "Talk to Doryani and Alva" },
+        { "pt": "Aceite as missões do Tujen e do Farrow (Runeseeker)", "en": "Accept Tujen's and Farrow's (Runeseeker) quests" },
+        { "pt": "Navegue para Whakapanu Island", "en": "Sail to Whakapanu Island" }
+      ]
+    },
+    {
+      "id": "a4-whakapanu",
+      "area": "g4_3_1",
+      "tasks": [
+        { "pt": "Pirata petrificado na costa: mapa 1 de 4", "en": "Petrified pirate on the coast: map 1 of 4" },
+        { "pt": "Shark Pit: barbatana para o Kaimana", "en": "Shark Pit: fin for Kaimana", "optional": true, "reward": { "kind": "choice", "name": "Bênção de Tukuama", "source": "Kaimana" } }
+      ]
+    },
+    {
+      "id": "a4-singing-caverns",
+      "area": "g4_3_2",
+      "tasks": [
+        { "pt": "Derrote Diamora, Song of Death", "en": "Defeat Diamora, Song of Death" },
+        { "pt": "Volte para Kingsmarch", "en": "Return to Kingsmarch" }
+      ]
+    },
+    {
+      "id": "a4-kingsmarch-2",
+      "area": "g4_town",
+      "tasks": [
+        { "pt": "Fale com The Hooded One", "en": "Talk to The Hooded One" },
+        { "pt": "Fale com Ange", "en": "Talk to Ange", "reward": { "kind": "unlock", "name": "Hideout e trade", "source": "Ange" } },
+        { "pt": "Navegue para Shrike Island", "en": "Sail to Shrike Island" }
+      ]
+    },
+    {
+      "id": "a4-shrike",
+      "area": "g4_7",
+      "tasks": [
+        { "pt": "Ninho de corpos: mapa 2 de 4", "en": "Corpse nest: map 2 of 4" },
+        { "pt": "Derrote Scourge of the Skies", "en": "Defeat Scourge of the Skies" }
+      ]
+    },
+    {
+      "id": "a4-prison",
+      "area": "g4_5_1",
+      "tasks": [
+        { "pt": "Mate inimigos até cair a Chapel Key", "en": "Kill enemies until the Chapel Key drops" },
+        { "pt": "Na capela, derrote Forael", "en": "In the chapel, defeat Forael" },
+        { "pt": "Escolha o bônus da Goddess of Justice", "en": "Pick the Goddess of Justice bonus", "reward": { "kind": "choice", "name": "Bônus de frasco", "source": "Goddess of Justice" } }
+      ]
+    },
+    {
+      "id": "a4-solitary",
+      "area": "g4_5_2",
+      "tasks": [
+        { "pt": "Derrote The Prisoner", "en": "Defeat The Prisoner" },
+        { "pt": "Fale com The Hooded One", "en": "Talk to The Hooded One" }
+      ]
+    },
+    {
+      "id": "a4-isle-of-kin",
+      "area": "g4_1_1",
+      "tasks": [
+        { "pt": "Marinheiro esfolado: mapa 3 de 4", "en": "Flayed sailor: map 3 of 4" },
+        { "pt": "Derrote Mimok the Enslaved", "en": "Defeat Mimok the Enslaved", "reward": { "kind": "item", "name": "Support Gem (tier 4)" } }
+      ]
+    },
+    {
+      "id": "a4-volcanic-warrens",
+      "area": "g4_1_2",
+      "tasks": [
+        { "pt": "Derrote Krutog, Lord of Kin", "en": "Defeat Krutog, Lord of Kin" }
+      ]
+    },
+    {
+      "id": "a4-eye-of-hinekora",
+      "area": "g4_4_1",
+      "tasks": [
+        { "pt": "Solte o Matiki e faça os 3 testes", "en": "Free Matiki and complete the 3 tests" },
+        { "pt": "Altar do Silent Hall, depois fale com Navali", "en": "Silent Hall altar, then talk to Navali", "reward": { "kind": "max_mana_percent", "value": 5, "source": "Silent Hall altar" } }
+      ]
+    },
+    {
+      "id": "a4-halls-of-the-dead",
+      "area": "g4_4_2",
+      "tasks": [
+        { "pt": "Faça o Trial of Ngakanu", "en": "Complete the Trial of Ngakanu" },
+        { "pt": "Derrote Yama the White e escolha a tatuagem", "en": "Defeat Yama the White and pick a tattoo", "reward": { "kind": "choice", "name": "+5% resistências ou +5 atributos", "source": "Yama the White" } }
+      ]
+    },
+    {
+      "id": "a4-trial-of-ancestors",
+      "area": "g4_4_3",
+      "tasks": [
+        { "pt": "Fale com Navali e Hinekora", "en": "Talk to Navali and Hinekora", "reward": { "kind": "passive_points", "value": 2, "source": "Navali and Hinekora" } }
+      ]
+    },
+    {
+      "id": "a4-kedge-bay",
+      "area": "g4_2_1",
+      "tasks": [
+        { "pt": "Baú do contrabandista: mapa 4 de 4", "en": "Smuggler's chest: map 4 of 4" }
+      ]
+    },
+    {
+      "id": "a4-journeys-end",
+      "area": "g4_2_2",
+      "tasks": [
+        { "pt": "Derrote Captain Harlin e pegue o Verisium", "en": "Defeat Captain Harlin and take the Verisium" },
+        { "pt": "Ajude Freya Hartlin (Verisium Spikes)", "en": "Help Freya Hartlin (Verisium Spikes)" },
+        { "pt": "Derrote Omniphobia", "en": "Defeat Omniphobia" }
+      ]
+    },
+    {
+      "id": "a4-kingsmarch-3",
+      "area": "g4_town",
+      "tasks": [
+        { "pt": "Fale com o Tujen", "en": "Talk to Tujen", "reward": { "kind": "passive_points", "value": 2, "source": "Tujen" } },
+        { "pt": "Entregue os 4 mapas ao Makoru", "en": "Give the 4 maps to Makoru" }
+      ]
+    },
+    {
+      "id": "a4-plunders-point",
+      "area": "g4_13",
+      "tasks": [
+        { "pt": "Siga a expedição até o posto abandonado", "en": "Follow the expedition to the deserted post" },
+        { "pt": "Chame o Farrow (fim da Runeseeker)", "en": "Summon Farrow (ends Runeseeker)", "reward": { "kind": "unlock", "name": "Verisium Anvil", "source": "Farrow" } }
+      ]
+    },
+    {
+      "id": "a4-arastas",
+      "area": ["g4_8a", "g4_8b"],
+      "tasks": [
+        { "pt": "Siga o missionário Lorandis", "en": "Follow Missionary Lorandis" },
+        { "pt": "Destrua o escudo", "en": "Destroy the shield" }
+      ]
+    },
+    {
+      "id": "a4-excavation",
+      "area": "g4_10",
+      "tasks": [
+        { "pt": "Derrote Torvian", "en": "Defeat Torvian" },
+        { "pt": "Derrote Benedictus na Precursor Forge", "en": "Defeat Benedictus at the Precursor Forge" },
+        { "pt": "Fale com The Hooded One e navegue para Ngakanu", "en": "Talk to The Hooded One and sail to Ngakanu" }
+      ]
+    },
+    {
+      "id": "a4-ngakanu",
+      "area": ["g4_11_1a", "g4_11_1b"],
+      "tasks": [
+        { "pt": "Atravesse até Heart of the Tribe", "en": "Cross to the Heart of the Tribe" }
+      ]
+    },
+    {
+      "id": "a4-heart-of-the-tribe",
+      "area": "g4_11_2",
+      "tasks": [
+        { "pt": "Derrote Tavakai (chefe do ato)", "en": "Defeat Tavakai (act boss)" },
+        { "pt": "Fale com The Hooded One: libera os Interlúdios", "en": "Talk to The Hooded One: unlocks the Interludes" }
+      ]
+    }
+  ]
+}

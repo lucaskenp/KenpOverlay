@@ -1,0 +1,193 @@
+{
+  "act": 3,
+  "patch": "0.5",
+  "status": "draft: fatos de domistae (0.5.5) cruzados com dados do Guia do Exilado; conferir no jogo e revisar na 1.0",
+  "steps": [
+    {
+      "id": "a3-marsh",
+      "area": "g3_1",
+      "tasks": [
+        { "pt": "Fale com The Hooded One", "en": "Talk to The Hooded One" },
+        { "pt": "Atravesse até o acampamento", "en": "Cross to the camp" }
+      ]
+    },
+    {
+      "id": "a3-town",
+      "area": "g3_town",
+      "tasks": [
+        { "pt": "Fale com Alva, Oswald e The Hooded One", "en": "Talk to Alva, Oswald and The Hooded One" },
+        { "pt": "Vá para Jungle Ruins", "en": "Go to the Jungle Ruins" }
+      ]
+    },
+    {
+      "id": "a3-jungle-ruins",
+      "area": "g3_3",
+      "tasks": [
+        { "pt": "Derrote Mighty Silverfist", "en": "Defeat Mighty Silverfist", "reward": { "kind": "passive_points", "value": 2, "source": "Mighty Silverfist" } },
+        { "pt": "Ative o 1º Vaal Beacon", "en": "Light the 1st Vaal Beacon" },
+        { "pt": "Siga para The Venom Crypts", "en": "Head to The Venom Crypts" }
+      ]
+    },
+    {
+      "id": "a3-venom-crypts",
+      "area": "g3_4",
+      "tasks": [
+        { "pt": "Ative o 2º beacon", "en": "Light the 2nd beacon" },
+        { "pt": "Pegue o Orok Poison num cadáver", "en": "Take the Orok Poison from a corpse" },
+        { "pt": "Volte ao acampamento", "en": "Return to camp" }
+      ]
+    },
+    {
+      "id": "a3-town-2",
+      "area": "g3_town",
+      "tasks": [
+        { "pt": "Entregue o veneno ao Servi (escolha definitiva)", "en": "Give the poison to Servi (permanent choice)", "reward": { "kind": "choice", "name": "Stun, Ailment Threshold ou Mana Regen", "source": "Servi" } }
+      ]
+    },
+    {
+      "id": "a3-infested-barrens",
+      "area": "g3_2_1",
+      "tasks": [
+        { "pt": "Ative o 3º beacon", "en": "Light the 3rd beacon" },
+        { "pt": "Fale com Alva e pegue o waypoint", "en": "Talk to Alva and take the waypoint" }
+      ]
+    },
+    {
+      "id": "a3-chimeral-wetlands",
+      "area": "g3_5",
+      "tasks": [
+        { "pt": "Ative o 4º beacon e pegue o waypoint", "en": "Light the 4th beacon and take the waypoint" },
+        { "pt": "Siga para o Temple of Chaos", "en": "Head to the Temple of Chaos" }
+      ]
+    },
+    {
+      "id": "a3-temple-of-chaos",
+      "area": "g3_10_airlock",
+      "tasks": [
+        { "pt": "Derrote Xyclucian, the Chimera", "en": "Defeat Xyclucian, the Chimera", "reward": { "kind": "item", "name": "Inscribed Ultimatum" } },
+        { "pt": "Use o Ultimatum no Trial of Chaos (quando estiver pronto)", "en": "Use the Ultimatum on the Trial of Chaos (when ready)", "reward": { "kind": "unlock", "name": "2ª Ascendência", "source": "Trial of Chaos" } }
+      ]
+    },
+    {
+      "id": "a3-machinarium",
+      "area": "g3_6_1",
+      "tasks": [
+        { "pt": "Fale com Alva e junte 4 Small Soul Cores", "en": "Talk to Alva and collect 4 Small Soul Cores" },
+        { "pt": "Porta do Blackjaw: derrote-o", "en": "Blackjaw's door: defeat him", "reward": { "kind": "resistance", "element": "fire", "value": 10, "source": "Blackjaw, the Remnant" } }
+      ]
+    },
+    {
+      "id": "a3-sanctum",
+      "area": "g3_6_2",
+      "tasks": [
+        { "pt": "Coloque 2 Medium Soul Cores nos geradores", "en": "Put 2 Medium Soul Cores in the generators" },
+        { "pt": "Derrote Zicoatl e pegue a Large Soul Core", "en": "Defeat Zicoatl and take the Large Soul Core" },
+        { "pt": "Ative o 5º beacon", "en": "Light the 5th beacon" }
+      ]
+    },
+    {
+      "id": "a3-jungle-ruins-2",
+      "area": "g3_3",
+      "tasks": [
+        { "pt": "Use a Large Soul Core no altar de pedra", "en": "Use the Large Soul Core on the stone altar" },
+        { "pt": "Entre em The Matlan Waterways", "en": "Enter The Matlan Waterways" }
+      ]
+    },
+    {
+      "id": "a3-waterways",
+      "area": "g3_2_2",
+      "tasks": [
+        { "pt": "Passe pelas placas de pressão", "en": "Step on the pressure pads" },
+        { "pt": "Ative o 6º beacon", "en": "Light the 6th beacon" },
+        { "pt": "Entre em Azak Bog antes de seguir", "en": "Enter Azak Bog before moving on" }
+      ]
+    },
+    {
+      "id": "a3-azak-bog",
+      "area": "g3_7",
+      "tasks": [
+        { "pt": "Derrote Ignagduk, the Bog Witch", "en": "Defeat Ignagduk, the Bog Witch" },
+        { "pt": "Entregue a lança dela ao Servi", "en": "Give her spear to Servi", "reward": { "kind": "spirit", "value": 30, "source": "Ignagduk" } }
+      ]
+    },
+    {
+      "id": "a3-town-3",
+      "area": "g3_town",
+      "tasks": [
+        { "pt": "Entregue a lança ao Servi", "en": "Give the spear to Servi" },
+        { "pt": "Desça e fale com Alva", "en": "Go downstairs and talk to Alva" },
+        { "pt": "Vá para The Drowned City", "en": "Go to The Drowned City" }
+      ]
+    },
+    {
+      "id": "a3-drowned-city",
+      "area": "g3_8",
+      "tasks": [
+        { "pt": "Pegue os waypoints de Apex of Filth e Molten Vault", "en": "Get the Apex of Filth and Molten Vault waypoints" }
+      ]
+    },
+    {
+      "id": "a3-molten-vault",
+      "area": "g3_9",
+      "tasks": [
+        { "pt": "Derrote Mektul, the Forgemaster", "en": "Defeat Mektul, the Forgemaster" },
+        { "pt": "Leve o Hammer of Kamasa ao Oswald", "en": "Bring the Hammer of Kamasa to Oswald", "reward": { "kind": "unlock", "name": "Reforging Bench", "source": "Oswald" } }
+      ]
+    },
+    {
+      "id": "a3-town-4",
+      "area": "g3_town",
+      "tasks": [
+        { "pt": "Fale com Oswald", "en": "Talk to Oswald" },
+        { "pt": "Vá para Apex of Filth", "en": "Go to the Apex of Filth" }
+      ]
+    },
+    {
+      "id": "a3-apex-of-filth",
+      "area": "g3_11",
+      "tasks": [
+        { "pt": "Derrote a Queen of Filth", "en": "Defeat the Queen of Filth", "reward": { "kind": "item", "name": "Temple Door Idol" } },
+        { "pt": "Volte ao acampamento", "en": "Return to camp" }
+      ]
+    },
+    {
+      "id": "a3-town-5",
+      "area": "g3_town",
+      "tasks": [
+        { "pt": "Desça e fale com Alva", "en": "Go downstairs and talk to Alva" },
+        { "pt": "Entre no Temple of Kopec pela porta", "en": "Enter the Temple of Kopec through the door" }
+      ]
+    },
+    {
+      "id": "a3-kopec",
+      "area": "g3_12",
+      "tasks": [
+        { "pt": "Suba e derrote Ketzuli, High Priest of the Sun", "en": "Go up and defeat Ketzuli, High Priest of the Sun" },
+        { "pt": "Use o Gateway no acampamento para Utzaal", "en": "Use the Gateway in camp to reach Utzaal" }
+      ]
+    },
+    {
+      "id": "a3-utzaal",
+      "area": "g3_14",
+      "tasks": [
+        { "pt": "Derrote Viper Napuatzi", "en": "Defeat Viper Napuatzi" },
+        { "pt": "Pegue um Sacrificial Heart dos Vaal Goliaths", "en": "Get a Sacrificial Heart from the Vaal Goliaths" }
+      ]
+    },
+    {
+      "id": "a3-aggorat",
+      "area": "g3_16",
+      "tasks": [
+        { "pt": "Coloque o coração no altar (canto superior direito)", "en": "Place the heart on the altar (top right)", "reward": { "kind": "passive_points", "value": 2, "source": "Sacrificial Heart altar" } }
+      ]
+    },
+    {
+      "id": "a3-black-chambers",
+      "area": "g3_17",
+      "tasks": [
+        { "pt": "Derrote Doryani, Royal Thaumaturge (chefe do ato)", "en": "Defeat Doryani, Royal Thaumaturge (act boss)" },
+        { "pt": "No acampamento, fale com Doryani, Alva e The Hooded One", "en": "In camp, talk to Doryani, Alva and The Hooded One" }
+      ]
+    }
+  ]
+}

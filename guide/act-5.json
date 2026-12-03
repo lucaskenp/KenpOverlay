@@ -1,0 +1,61 @@
+{
+  "act": 5,
+  "order": 51,
+  "patch": "0.5",
+  "status": "draft: Interlúdio 5.1 (Ogham). Fatos de domistae (0.5.5) cruzados com dados do Guia do Exilado; conferir no jogo",
+  "steps": [
+    {
+      "id": "i1-refuge",
+      "area": "p1_town",
+      "tasks": [
+        { "pt": "Fale com The Hooded One", "en": "Talk to The Hooded One" },
+        { "pt": "Saia para Scorched Farmlands", "en": "Head out to the Scorched Farmlands" }
+      ]
+    },
+    {
+      "id": "i1-scorched-farmlands",
+      "area": "p1_1",
+      "tasks": [
+        { "pt": "Pegue o waypoint", "en": "Take the waypoint" },
+        { "pt": "Vá ao sul, para Stones of Serle (Blackwood está bloqueado)", "en": "Go south to the Stones of Serle (Blackwood is sealed)" }
+      ]
+    },
+    {
+      "id": "i1-stones-of-serle",
+      "area": "p1_2",
+      "tasks": [
+        { "pt": "Ative os 6 Runed Megaliths", "en": "Activate the 6 Runed Megaliths" }
+      ]
+    },
+    {
+      "id": "i1-blackwood",
+      "area": "p1_3",
+      "tasks": [
+        { "pt": "Atravesse até Holten", "en": "Cross to Holten" }
+      ]
+    },
+    {
+      "id": "i1-holten",
+      "area": "p1_4",
+      "tasks": [
+        { "pt": "Derrote Godwin e Sigbert", "en": "Defeat Godwin and Sigbert", "reward": { "kind": "item", "name": "Blacksmith's Whetstone" } },
+        { "pt": "Faça Wolvenhold e Holten Estate", "en": "Do Wolvenhold and Holten Estate" }
+      ]
+    },
+    {
+      "id": "i1-wolvenhold",
+      "area": "p1_5",
+      "tasks": [
+        { "pt": "Derrote Oswin, the Dread Warden", "en": "Defeat Oswin, the Dread Warden", "reward": { "kind": "passive_points", "value": 2, "source": "Oswin" } }
+      ]
+    },
+    {
+      "id": "i1-holten-estate",
+      "area": "p1_6",
+      "tasks": [
+        { "pt": "Suba as 2 escadarias", "en": "Climb both staircases" },
+        { "pt": "Derrote Thane Wulfric e Lady Elswyth", "en": "Defeat Thane Wulfric and Lady Elswyth" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "act": 1,
+  "patch": "0.5",
+  "status": "draft: fatos de domistae (0.5.5), Maxroll e dados do Guia do Exilado; replay com campanha real ok; conferir no jogo e revisar na 1.0",
+  "steps": [
+    {
+      "id": "a1-riverbank",
+      "area": "g1_1",
+      "tasks": [
+        { "pt": "Equipe a arma inicial", "en": "Equip your starter weapon" },
+        { "pt": "Derrote The Bloated Miller", "en": "Defeat The Bloated Miller" },
+        { "pt": "Entre no acampamento atrás dele", "en": "Enter the camp behind it" }
+      ]
+    },
+    {
+      "id": "a1-encampment",
+      "area": "g1_town",
+      "tasks": [
+        { "pt": "Fale com Renly", "en": "Talk to Renly", "reward": { "kind": "item", "name": "Uncut Skill Gem" } },
+        { "pt": "Saia para Clearfell", "en": "Head out to Clearfell" }
+      ]
+    },
+    {
+      "id": "a1-clearfell",
+      "area": "g1_2",
+      "tasks": [
+        { "pt": "Vá para o norte e derrote Beira of the Rotten Pack", "en": "Go north and defeat Beira of the Rotten Pack", "reward": { "kind": "resistance", "element": "cold", "value": 10, "source": "Beira of the Rotten Pack" } },
+        { "pt": "Fale com Renly", "en": "Talk to Renly", "reward": { "kind": "item", "name": "Uncut Support Gem" } },
+        { "pt": "Mysterious Campsite: baú Abandoned Stash", "en": "Mysterious Campsite: Abandoned Stash chest", "optional": true, "reward": { "kind": "item", "name": "Uncut Skill Gem" } }
+      ]
+    },
+    {
+      "id": "a1-mud-burrow",
+      "area": "g1_3",
+      "tags": ["optional"],
+      "tasks": [
+        { "pt": "Derrote The Devourer", "en": "Defeat The Devourer", "reward": { "kind": "item", "name": "Uncut Skill Gem (nv 2)" } }
+      ]
+    },
+    {
+      "id": "a1-grelwood",
+      "area": "g1_4",
+      "tasks": [
+        { "pt": "Encontre a Una", "en": "Find Una" },
+        { "pt": "Pegue os waypoints de Grelwood, Grim Tangle e Red Vale", "en": "Get the Grelwood, Grim Tangle and Red Vale waypoints" },
+        { "pt": "Derrote Gerung, the Brambleghast", "en": "Defeat Gerung, the Brambleghast", "optional": true, "reward": { "kind": "item", "name": "Uncut Skill Gem (nv 2)" } }
+      ]
+    },
+    {
+      "id": "a1-red-vale",
+      "area": "g1_5",
+      "tasks": [
+        { "pt": "Saqueie os 3 Obelisks of Rust", "en": "Loot the 3 Obelisks of Rust" },
+        { "pt": "Derrote o Rust King (aparece no último)", "en": "Defeat the Rust King (at the last one)", "reward": { "kind": "item", "name": "Uncut Skill Gem (nv 3)" } },
+        { "pt": "Cabana com caldeirão: derrote Areagne", "en": "Cauldron hut: defeat Areagne", "optional": true, "reward": { "kind": "item", "name": "Uncut Support Gem" } },
+        { "pt": "Volte ao acampamento", "en": "Return to camp" }
+      ]
+    },
+    {
+      "id": "a1-encampment-2",
+      "area": "g1_town",
+      "tasks": [
+        { "pt": "Pegue os Runed Spikes com Renly", "en": "Get the Runed Spikes from Renly" },
+        { "pt": "Ative os 3 selos rúnicos em The Grelwood", "en": "Activate the 3 runic seals in The Grelwood" },
+        { "pt": "Fale com a Una e vá para The Grim Tangle", "en": "Talk to Una, then go to The Grim Tangle" }
+      ]
+    },
+    {
+      "id": "a1-grim-tangle",
+      "area": "g1_6",
+      "tasks": [
+        { "pt": "Atravesse até o Cemetery of the Eternals", "en": "Cross to the Cemetery of the Eternals" },
+        { "pt": "Derrote Ervig, the Rotted Druid", "en": "Defeat Ervig, the Rotted Druid", "optional": true, "reward": { "kind": "item", "name": "Uncut Support Gem" } }
+      ]
+    },
+    {
+      "id": "a1-cemetery",
+      "area": "g1_7",
+      "tasks": [
+        { "pt": "Fale com Lachlann the Lost", "en": "Talk to Lachlann the Lost" },
+        { "pt": "Pegue as 2 metades da chave: tumba e mausoléu", "en": "Get both key halves: tomb and mausoleum" }
+      ]
+    },
+    {
+      "id": "a1-tomb",
+      "area": "g1_9",
+      "tasks": [
+        { "pt": "Derrote Asinia", "en": "Defeat Asinia" },
+        { "pt": "Pegue a metade da chave", "en": "Take the key half" }
+      ]
+    },
+    {
+      "id": "a1-mausoleum",
+      "area": "g1_8",
+      "tasks": [
+        { "pt": "Derrote Draven", "en": "Defeat Draven" },
+        { "pt": "Pegue a outra metade da chave", "en": "Take the other key half" },
+        { "pt": "Abra o portão memorial e derrote Lachlann", "en": "Open the memorial gate and defeat Lachlann", "reward": { "kind": "item", "name": "Anel + Uncut Skill Gem (nv 3)" } },
+        { "pt": "Pegue o waypoint de Hunting Grounds", "en": "Get the Hunting Grounds waypoint" }
+      ]
+    },
+    {
+      "id": "a1-encampment-3",
+      "area": "g1_town",
+      "tasks": [
+        { "pt": "Fale com Finn, Una e The Hooded One", "en": "Talk to Finn, Una and The Hooded One" },
+        { "pt": "Vá para Hunting Grounds", "en": "Go to the Hunting Grounds" }
+      ]
+    },
+    {
+      "id": "a1-hunting-grounds",
+      "area": "g1_11",
+      "tasks": [
+        { "pt": "Siga o sangue e derrote The Crowbell", "en": "Follow the blood and defeat The Crowbell", "reward": { "kind": "passive_points", "value": 2, "source": "The Crowbell" } },
+        { "pt": "Pegue os waypoints de Freythorn e Ogham Farmlands", "en": "Get the Freythorn and Ogham Farmlands waypoints" }
+      ]
+    },
+    {
+      "id": "a1-freythorn",
+      "area": "g1_12",
+      "tasks": [
+        { "pt": "Ative os 3 altares pequenos", "en": "Activate the 3 small altars" },
+        { "pt": "No altar grande, derrote The King in the Mists", "en": "At the big altar, defeat The King in the Mists", "reward": { "kind": "spirit", "value": 30, "source": "The King in the Mists" } },
+        { "pt": "Pegue a gema que Aoife deixa", "en": "Take the gem Aoife drops", "reward": { "kind": "item", "name": "Uncut Spirit Gem (nv 4)" } }
+      ]
+    },
+    {
+      "id": "a1-farmlands",
+      "area": "g1_13_1",
+      "tasks": [
+        { "pt": "Pegue o alaúde da Una (casa perto do checkpoint)", "en": "Take Una's lute (house near the checkpoint)" },
+        { "pt": "Entregue à Una no acampamento", "en": "Give it to Una in camp", "reward": { "kind": "passive_points", "value": 2, "source": "Una's Lute" } }
+      ]
+    },
+    {
+      "id": "a1-village",
+      "area": "g1_13_2",
+      "tasks": [
+        { "pt": "Pegue as Smithing Tools (entregue ao Renly)", "en": "Take the Smithing Tools (give them to Renly)", "reward": { "kind": "unlock", "name": "Salvage Bench", "source": "Smithing Tools" } },
+        { "pt": "Derrote The Executioner", "en": "Defeat The Executioner", "reward": { "kind": "item", "name": "Uncut Support Gem" } },
+        { "pt": "Puxe a alavanca no andar de cima", "en": "Pull the lever upstairs" }
+      ]
+    },
+    {
+      "id": "a1-encampment-4",
+      "area": "g1_town",
+      "tags": ["important"],
+      "tasks": [
+        { "pt": "Entregue o alaúde à Una", "en": "Give the lute to Una" },
+        { "pt": "Entregue as ferramentas ao Renly", "en": "Give the tools to Renly" }
+      ]
+    },
+    {
+      "id": "a1-ramparts",
+      "area": "g1_14",
+      "tasks": [
+        { "pt": "Suba até a entrada de Ogham Manor", "en": "Climb to the Ogham Manor entrance" },
+        { "pt": "Corda no enforcado perto do checkpoint", "en": "Rope on the hanged man near the checkpoint", "optional": true, "reward": { "kind": "item", "name": "Uncut Support Gem" } }
+      ]
+    },
+    {
+      "id": "a1-manor",
+      "area": "g1_15",
+      "tasks": [
+        { "pt": "1º andar: derrote Candlemass", "en": "First floor: defeat Candlemass", "reward": { "kind": "max_life", "value": 20, "source": "Candlemass, The Living Rite" } },
+        { "pt": "Desça e derrote Count Geonor (chefe do ato)", "en": "Go down and defeat Count Geonor (act boss)" },
+        { "pt": "Fale com The Hooded One no acampamento", "en": "Talk to The Hooded One in camp" }
+      ]
+    }
+  ]
+}

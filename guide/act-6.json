@@ -1,0 +1,65 @@
+{
+  "act": 6,
+  "order": 52,
+  "patch": "0.5",
+  "status": "draft: Interlúdio 5.2 (Vastiri). Divergências: o domistae põe o +2 em Pools of Kathal e o +5% de vida em Skullmaw Stairway; os dados do Guia do Exilado põem os dois em Khari Crossing (seguido aqui). Conferir no jogo",
+  "steps": [
+    {
+      "id": "i2-bazaar",
+      "area": "p2_town",
+      "tasks": [
+        { "pt": "Saia para Khari Crossing", "en": "Head out to Khari Crossing" }
+      ]
+    },
+    {
+      "id": "i2-khari-crossing",
+      "area": "p2_1",
+      "tasks": [
+        { "pt": "Sudeste: derrote Akthi e Anundr", "en": "South-east: defeat Akthi and Anundr" },
+        { "pt": "Fale com Risu", "en": "Talk to Risu", "reward": { "kind": "passive_points", "value": 2, "source": "Risu" } },
+        { "pt": "Nordeste: ative o Molten One's Gift", "en": "North-east: activate the Molten One's Gift", "reward": { "kind": "max_life_percent", "value": 5, "source": "Molten One's Gift" } }
+      ]
+    },
+    {
+      "id": "i2-pools",
+      "area": "p2_2",
+      "tasks": [
+        { "pt": "Pegue o waypoint", "en": "Take the waypoint" },
+        { "pt": "Entre em Sel Khari Sanctuary", "en": "Enter the Sel Khari Sanctuary" }
+      ]
+    },
+    {
+      "id": "i2-sanctuary",
+      "area": "p2_3",
+      "tasks": [
+        { "pt": "Derrote Elzarah, the Cobra Lord", "en": "Defeat Elzarah, the Cobra Lord" },
+        { "pt": "Coloque as Baryas de Yoon e Rangeen", "en": "Place Yoon's and Rangeen's Baryas", "optional": true, "reward": { "kind": "item", "name": "2 raros à escolha" } }
+      ]
+    },
+    {
+      "id": "i2-qimah",
+      "area": "p2_6",
+      "tasks": [
+        { "pt": "Use o Orbala's Pillar (troca depois)", "en": "Use Orbala's Pillar (swappable later)", "reward": { "kind": "choice", "name": "1 de 7 bênçãos", "source": "Orbala's Pillar" } }
+      ]
+    },
+    {
+      "id": "i2-reservoir",
+      "area": "p2_7",
+      "tasks": [
+        { "pt": "Chame o Jado para abrir a entrada", "en": "Summon Jado to open the entrance" },
+        { "pt": "Derrote Azmadi, the Faridun Prince", "en": "Defeat Azmadi, the Faridun Prince" },
+        { "pt": "Use o Grand Barya", "en": "Use the Grand Barya" }
+      ]
+    },
+    {
+      "id": "i-final-kingsmarch",
+      "area": "g4_town",
+      "allow_other_act": true,
+      "tasks": [
+        { "pt": "Com os 3 interlúdios feitos, fale com The Hooded One", "en": "With all 3 interludes done, talk to The Hooded One", "reward": { "kind": "passive_points", "value": 2, "source": "The Hooded One" } },
+        { "pt": "Vá para Oriath: os mapas são liberados", "en": "Go to Oriath: maps unlock" }
+      ]
+    }
+  ]
+}

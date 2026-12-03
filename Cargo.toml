@@ -1,0 +1,31 @@
+# Governing: ADR-0006 (workspace with a pure, testable core; reproducible build)
+[workspace]
+resolver = "3"
+members = ["crates/app", "crates/core", "crates/data", "crates/platform", "xtask"]
+# Spikes are throwaway experiments with their own lockfiles.
+exclude = ["spikes", "references"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+vibe-core = { path = "crates/core" }
+vibe-data = { path = "crates/data" }
+vibe-platform = { path = "crates/platform" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,220 @@
+{
+  "act": 2,
+  "patch": "0.5",
+  "status": "draft: fatos de domistae (0.5.5) cruzados com dados do Guia do Exilado; conferir no jogo e revisar na 1.0",
+  "steps": [
+    {
+      "id": "a2-outskirts",
+      "area": "g2_1",
+      "tasks": [
+        { "pt": "Fale com The Hooded One", "en": "Talk to The Hooded One" },
+        { "pt": "Derrote Rathbreaker", "en": "Defeat Rathbreaker" },
+        { "pt": "Fale com Zarka", "en": "Talk to Zarka", "reward": { "kind": "item", "name": "Uncut Skill Gem (nv 5)" } },
+        { "pt": "Entre na caravana", "en": "Enter the caravan" }
+      ]
+    },
+    {
+      "id": "a2-caravan",
+      "area": "g2_town",
+      "tasks": [
+        { "pt": "Fale com The Hooded One e Asala", "en": "Talk to The Hooded One and Asala" },
+        { "pt": "Mapa do deserto: vá para Halani Gates", "en": "Desert map: travel to the Halani Gates" }
+      ]
+    },
+    {
+      "id": "a2-halani-first",
+      "area": "g2_3a",
+      "tasks": [
+        { "pt": "Fale com Asala", "en": "Talk to Asala" },
+        { "pt": "Volte para a caravana", "en": "Return to the caravan" }
+      ]
+    },
+    {
+      "id": "a2-caravan-2",
+      "area": "g2_town",
+      "tasks": [
+        { "pt": "Fale com Asala", "en": "Talk to Asala" },
+        { "pt": "Vá para Mawdun Quarry", "en": "Travel to Mawdun Quarry" }
+      ]
+    },
+    {
+      "id": "a2-quarry",
+      "area": "g2_10_1",
+      "tasks": [
+        { "pt": "Entre em Mawdun Mine", "en": "Enter Mawdun Mine" },
+        { "pt": "Baú Faridun War Cache perto do checkpoint", "en": "Faridun War Cache near the checkpoint", "optional": true, "reward": { "kind": "item", "name": "Artificer's Orb" } }
+      ]
+    },
+    {
+      "id": "a2-mine",
+      "area": "g2_10_2",
+      "tasks": [
+        { "pt": "Siga os trilhos (use os desvios)", "en": "Follow the rails (use the switches)" },
+        { "pt": "Derrote Rudja", "en": "Defeat Rudja", "reward": { "kind": "item", "name": "Uncut Skill Gem (nv 6)" } },
+        { "pt": "Fale com Risu na jaula e volte", "en": "Talk to Risu in the cage, then go back" }
+      ]
+    },
+    {
+      "id": "a2-caravan-3",
+      "area": "g2_town",
+      "tasks": [
+        { "pt": "Fale com Risu e Asala", "en": "Talk to Risu and Asala" },
+        { "pt": "Vá para Traitor's Passage", "en": "Travel to Traitor's Passage" }
+      ]
+    },
+    {
+      "id": "a2-traitors-passage",
+      "area": "g2_2",
+      "tasks": [
+        { "pt": "Abra a porta com os selos rúnicos", "en": "Open the door with the runic seals" },
+        { "pt": "Suba para Halani Gates", "en": "Go up to the Halani Gates" },
+        { "pt": "Derrote Balbala (a maioria das builds pula)", "en": "Defeat Balbala (most builds skip)", "optional": true, "reward": { "kind": "item", "name": "Djinn Barya (nv 22)" } }
+      ]
+    },
+    {
+      "id": "a2-halani-gates",
+      "area": "g2_3",
+      "tasks": [
+        { "pt": "Chame a Asala para abrir os portões", "en": "Summon Asala to open the gates" },
+        { "pt": "Enfrente Jamanra", "en": "Face Jamanra" },
+        { "pt": "Volte para a caravana", "en": "Return to the caravan" }
+      ]
+    },
+    {
+      "id": "a2-caravan-4",
+      "area": "g2_town",
+      "tasks": [
+        { "pt": "Fale com Shambrin, Zarka e Asala", "en": "Talk to Shambrin, Zarka and Asala" },
+        { "pt": "Pegue o waypoint do Trial of the Sekhemas", "en": "Get the Trial of the Sekhemas waypoint" },
+        { "pt": "Vá para Mastodon Badlands", "en": "Travel to the Mastodon Badlands" }
+      ]
+    },
+    {
+      "id": "a2-badlands",
+      "area": "g2_5_1",
+      "tasks": [
+        { "pt": "Faça antes de Keth", "en": "Do this before Keth" },
+        { "pt": "Siga as rachaduras até The Bone Pits", "en": "Follow the cracks to The Bone Pits" }
+      ]
+    },
+    {
+      "id": "a2-bone-pits",
+      "area": "g2_5_2",
+      "tasks": [
+        { "pt": "Mate hienas até cair a Sun Clan Relic", "en": "Kill hyenas until the Sun Clan Relic drops" },
+        { "pt": "Derrote Iktab e Ekbab (presas de mastodonte)", "en": "Defeat Iktab and Ekbab (mastodon tusks)" },
+        { "pt": "Volte para a caravana", "en": "Return to the caravan" }
+      ]
+    },
+    {
+      "id": "a2-caravan-5",
+      "area": "g2_town",
+      "tasks": [
+        { "pt": "Fale com Zarka", "en": "Talk to Zarka" },
+        { "pt": "Vá para Keth", "en": "Travel to Keth" }
+      ]
+    },
+    {
+      "id": "a2-keth",
+      "area": "g2_4_1",
+      "tasks": [
+        { "pt": "Mate cobras até cair a Kabala Clan Relic", "en": "Kill snakes until the Kabala Clan Relic drops" },
+        { "pt": "Derrote Kabala, Constrictor Queen", "en": "Defeat Kabala, Constrictor Queen", "reward": { "kind": "passive_points", "value": 2, "source": "Kabala" } },
+        { "pt": "Siga para The Lost City", "en": "Continue to The Lost City" }
+      ]
+    },
+    {
+      "id": "a2-lost-city",
+      "area": "g2_4_2",
+      "tasks": [
+        { "pt": "Atravesse até Buried Shrines", "en": "Cross to the Buried Shrines" },
+        { "pt": "Golden Tomb", "en": "Golden Tomb", "optional": true, "reward": { "kind": "item", "name": "Uncut Spirit Gem (nv 7)" } }
+      ]
+    },
+    {
+      "id": "a2-buried-shrines",
+      "area": "g2_4_3",
+      "tasks": [
+        { "pt": "Desça até The Heart of Keth", "en": "Go down to The Heart of Keth" },
+        { "pt": "Derrote Azarian", "en": "Defeat Azarian" },
+        { "pt": "Use as Everburning Cinders na essência da água", "en": "Use the Everburning Cinders on the water essence" },
+        { "pt": "Escolha uma oferenda (fogo, água ou raio)", "en": "Choose an offering (fire, water or lightning)", "optional": true, "reward": { "kind": "item", "name": "Anel de resistência" } }
+      ]
+    },
+    {
+      "id": "a2-caravan-6",
+      "area": "g2_town",
+      "tasks": [
+        { "pt": "Fale com Zarka", "en": "Talk to Zarka" },
+        { "pt": "Vá para Valley of the Titans", "en": "Travel to the Valley of the Titans" }
+      ]
+    },
+    {
+      "id": "a2-valley",
+      "area": "g2_6",
+      "tasks": [
+        { "pt": "Encontre os 3 selos antigos e o medalhão", "en": "Find the 3 ancient seals and the medallion" },
+        { "pt": "Coloque as relíquias no altar", "en": "Place the relics on the altar", "reward": { "kind": "choice", "name": "+1 Charm slot e bônus de Charm", "source": "Relic Altar" } }
+      ]
+    },
+    {
+      "id": "a2-titan-grotto",
+      "area": "g2_7",
+      "tasks": [
+        { "pt": "Derrote Zalmarath, the Colossus", "en": "Defeat Zalmarath, the Colossus" },
+        { "pt": "Pegue o Flame Ruby e volte", "en": "Take the Flame Ruby and go back" }
+      ]
+    },
+    {
+      "id": "a2-caravan-7",
+      "area": "g2_town",
+      "tasks": [
+        { "pt": "Fale com Zarka e Asala", "en": "Talk to Zarka and Asala" },
+        { "pt": "Toque a trombeta no topo da caravana", "en": "Sound the horn at the top of the caravan" },
+        { "pt": "Vá para Deshar", "en": "Travel to Deshar" }
+      ]
+    },
+    {
+      "id": "a2-deshar",
+      "area": "g2_8",
+      "tasks": [
+        { "pt": "Saqueie Fallen Dekhara perto da torre", "en": "Loot Fallen Dekhara near the tower", "reward": { "kind": "passive_points", "value": 2, "source": "Fallen Dekhara" } },
+        { "pt": "Pegue a carta para o Shambrin", "en": "Take the letter for Shambrin" },
+        { "pt": "Mate os 2 abutres na área lateral", "en": "Kill the 2 vultures in the side area", "reward": { "kind": "item", "name": "Djinn Barya (nv 28)" } }
+      ]
+    },
+    {
+      "id": "a2-path-of-mourning",
+      "area": "g2_9_1",
+      "tasks": [
+        { "pt": "Atravesse até The Spires of Deshar", "en": "Cross to The Spires of Deshar" }
+      ]
+    },
+    {
+      "id": "a2-spires",
+      "area": "g2_9_2",
+      "tasks": [
+        { "pt": "Use o santuário das Sisters of Garukhan", "en": "Use the Sisters of Garukhan shrine", "reward": { "kind": "resistance", "element": "lightning", "value": 10, "source": "Sisters of Garukhan" } },
+        { "pt": "Derrote Tor Gul (luta difícil)", "en": "Defeat Tor Gul (hard fight)" },
+        { "pt": "Fale com Asala na caravana", "en": "Talk to Asala in the caravan" }
+      ]
+    },
+    {
+      "id": "a2-trial-sekhemas",
+      "area": "g2_13",
+      "tasks": [
+        { "pt": "No nível 28, faça o Trial of the Sekhemas", "en": "At level 28, run the Trial of the Sekhemas", "reward": { "kind": "unlock", "name": "1ª Ascendência", "source": "Trial of the Sekhemas" } },
+        { "pt": "Use a Djinn Barya de nível 28", "en": "Use the level 28 Djinn Barya" }
+      ]
+    },
+    {
+      "id": "a2-dreadnought",
+      "area": "g2_12",
+      "tasks": [
+        { "pt": "Derrote Jamanra, the Abomination (chefe do ato)", "en": "Defeat Jamanra, the Abomination (act boss)" },
+        { "pt": "Fale com The Hooded One e Asala", "en": "Talk to The Hooded One and Asala" },
+        { "pt": "Vá para Sandswept Marsh", "en": "Travel to the Sandswept Marsh" }
+      ]
+    }
+  ]
+}

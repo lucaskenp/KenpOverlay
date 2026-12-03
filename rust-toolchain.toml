@@ -1,0 +1,5 @@
+# Governing: ADR-0006 (toolchain pinned for reproducible builds)
+[toolchain]
+channel = "1.100.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

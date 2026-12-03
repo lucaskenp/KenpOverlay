@@ -1,0 +1,68 @@
+{
+  "act": 7,
+  "order": 50,
+  "patch": "0.5",
+  "status": "draft: Interlúdio 5.3 (Kriar). Os interlúdios podem ser feitos em qualquer ordem; a ordem recomendada (5.3, 5.1, 5.2) vem do domistae. Conferir no jogo; na 1.0 os interlúdios devem sair da rota principal",
+  "steps": [
+    {
+      "id": "i3-glade",
+      "area": "p3_town",
+      "tasks": [
+        { "pt": "Saia de The Glade para Ashen Forest", "en": "Leave The Glade for the Ashen Forest" }
+      ]
+    },
+    {
+      "id": "i3-ashen-forest",
+      "area": "p3_1",
+      "tasks": [
+        { "pt": "Encontre o Ancient Monument", "en": "Find the Ancient Monument", "reward": { "kind": "item", "name": "Uncut Skill Gem" } },
+        { "pt": "Siga os fogos-fátuos até Kriar Village", "en": "Follow the wisps to Kriar Village" }
+      ]
+    },
+    {
+      "id": "i3-kriar-village",
+      "area": "p3_2",
+      "tasks": [
+        { "pt": "Derrote Lythara, the Wayward Spear", "en": "Defeat Lythara, the Wayward Spear", "reward": { "kind": "spirit", "value": 40, "source": "Lythara" } }
+      ]
+    },
+    {
+      "id": "i3-glacial-tarn",
+      "area": "p3_3",
+      "tasks": [
+        { "pt": "Fale com a Hilda", "en": "Talk to Hilda" },
+        { "pt": "Entre em Howling Caves", "en": "Enter the Howling Caves" }
+      ]
+    },
+    {
+      "id": "i3-howling-caves",
+      "area": "p3_4",
+      "tasks": [
+        { "pt": "Derrote The Abominable Yeti", "en": "Defeat The Abominable Yeti" },
+        { "pt": "Leve as presas para a Hilda", "en": "Bring the tusks to Hilda", "reward": { "kind": "passive_points", "value": 2, "source": "Hilda" } },
+        { "pt": "Derrote Rakkar, the Frozen Talon (abre Kriar Peaks)", "en": "Defeat Rakkar, the Frozen Talon (opens Kriar Peaks)" }
+      ]
+    },
+    {
+      "id": "i3-kriar-peaks",
+      "area": "p3_5",
+      "tasks": [
+        { "pt": "Siga as corujas azuis até Elder Maddox", "en": "Follow the blue owls to Elder Maddox", "reward": { "kind": "choice", "name": "Item único grátis", "source": "Elder Maddox" } }
+      ]
+    },
+    {
+      "id": "i3-etched-ravine",
+      "area": "p3_6",
+      "tasks": [
+        { "pt": "No fim, derrote Stormgore, the Guardian", "en": "At the end, defeat Stormgore, the Guardian" }
+      ]
+    },
+    {
+      "id": "i3-cuachic-vault",
+      "area": "p3_7",
+      "tasks": [
+        { "pt": "Derrote Zolin e Zelina", "en": "Defeat Zolin and Zelina" }
+      ]
+    }
+  ]
+}
