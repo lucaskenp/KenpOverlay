@@ -27,13 +27,27 @@ pub struct HudView {
     pub xp: Option<XpView>,
 }
 
-/// One line telling how much experience the character gets in this area (ADR-0007).
+/// How much experience the character gets in this area (ADR-0007): the level difference,
+/// coloured by the multiplier.
 #[derive(Debug, Clone, PartialEq)]
 pub struct XpView {
-    pub text: String,
     pub status: XpStatus,
-    /// Level-difference multiplier, 0.01..=1.0.
+    /// Level-difference multiplier of the character now, 0.01..=1.0.
     pub multiplier: f64,
+    pub character_level: u32,
+    pub area_level: u32,
+}
+
+impl XpView {
+    /// Character level minus area level: `+2` above the area, `-3` below, `0` on it.
+    pub fn label(&self) -> String {
+        let diff = i64::from(self.character_level) - i64::from(self.area_level);
+        if diff > 0 {
+            format!("+{diff}")
+        } else {
+            diff.to_string()
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -210,7 +224,7 @@ impl Session {
         });
         let character = self.state.active().map(|c| {
             if c.level > 0 {
-                format!("{} nv {}", c.class, c.level)
+                format!("{} lvl {}", c.class, c.level)
             } else {
                 c.class.clone()
             }
@@ -244,22 +258,11 @@ impl Session {
             return None;
         }
         let b = xp_band(level, area.level);
-        let pct = (b.multiplier * 100.0).round();
-        let text = match b.status {
-            XpStatus::Ideal => format!("XP cheio · área nv {} · você nv {level}", area.level),
-            XpStatus::Above => format!(
-                "XP {pct}% · você nv {level}, {} acima da área (nv {})",
-                b.effective_difference, area.level
-            ),
-            XpStatus::Below => format!(
-                "XP {pct}% · área nv {} · você nv {level}, {} abaixo da faixa",
-                area.level, b.effective_difference
-            ),
-        };
         Some(XpView {
-            text,
             status: b.status,
             multiplier: b.multiplier,
+            character_level: level,
+            area_level: area.level,
         })
     }
 
@@ -281,9 +284,9 @@ impl Session {
             .and_then(|a| a.level_min.zip(a.level_max))
             .map_or_else(String::new, |(lo, hi)| {
                 if (hi - lo).abs() < f32::EPSILON {
-                    format!(" · nv {lo}")
+                    format!(" · lvl {lo}")
                 } else {
-                    format!(" · nv {lo}–{hi}")
+                    format!(" · lvl {lo}–{hi}")
                 }
             });
         StepView {
@@ -448,7 +451,7 @@ mod tests {
         );
         let v = s.view();
         assert_eq!(v.current.unwrap().tasks[0].text, "texto s2");
-        assert_eq!(v.character.as_deref(), Some("Druid nv 6"));
+        assert_eq!(v.character.as_deref(), Some("Druid lvl 6"));
         assert!(v.in_campaign);
     }
 
@@ -536,11 +539,8 @@ mod tests {
         );
         let xp = s.view().xp.unwrap();
         assert_eq!(xp.status, XpStatus::Above);
-        assert!(
-            xp.text.starts_with("XP 11% · você nv 7, 5 acima"),
-            "{}",
-            xp.text
-        );
+        assert_eq!((xp.multiplier * 100.0).round(), 11.0);
+        assert_eq!(xp.label(), "+5");
         // Towns and hideouts: no line.
         s.on_lines(
             &lines(&[&format!("{P} Generating level 2 area \"G1_town\"")]),
@@ -566,6 +566,19 @@ mod tests {
         let v = s.view();
         assert!(!v.in_campaign);
         assert_eq!(v.xp.unwrap().status, XpStatus::Ideal);
+    }
+
+    #[test]
+    fn xp_label_is_the_signed_level_difference() {
+        let at = |character_level, area_level| XpView {
+            status: XpStatus::Ideal,
+            multiplier: 1.0,
+            character_level,
+            area_level,
+        };
+        assert_eq!(at(39, 45).label(), "-6");
+        assert_eq!(at(4, 4).label(), "0");
+        assert_eq!(at(7, 2).label(), "+5");
     }
 
     #[test]

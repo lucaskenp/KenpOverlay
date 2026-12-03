@@ -5,8 +5,6 @@
 
 use eframe::egui::{self, Color32, CornerRadius, Frame, Margin, RichText, Stroke};
 
-use vibe_core::xp::XpStatus;
-
 use crate::session::{HudView, RewardIcon, StepView, XpView};
 
 pub const WIDTH: f32 = 380.0;
@@ -21,17 +19,27 @@ const WARN: Color32 = Color32::from_rgb(255, 110, 90);
 const ITEM: Color32 = Color32::from_rgb(196, 190, 180);
 
 /// Draws the HUD and returns the height it used. `footer` (the hotkey reminder) is optional.
-/// Outside the campaign only the experience line is drawn (when `show_xp`).
+/// The level difference goes in the header; outside the campaign it is drawn alone (when
+/// `show_xp`).
 pub fn draw(ui: &mut egui::Ui, view: &HudView, footer: Option<&str>, show_xp: bool) -> f32 {
+    let xp = view.xp.as_ref().filter(|_| show_xp);
     panel(ui, |ui| {
         if view.in_campaign {
-            body(ui, view);
-        }
-        if show_xp && let Some(xp) = &view.xp {
-            if view.in_campaign {
-                ui.add_space(2.0);
-            }
-            xp_line(ui, xp);
+            body(ui, view, xp);
+        } else if let Some(xp) = xp {
+            ui.horizontal(|ui| {
+                if let Some(c) = &view.character {
+                    ui.label(RichText::new(c).color(MUTED).size(13.0));
+                }
+                ui.label(
+                    RichText::new(format!("área lvl {}", xp.area_level))
+                        .color(MUTED)
+                        .size(13.0),
+                );
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    xp_diff(ui, xp);
+                });
+            });
         }
         if let Some(footer) = footer {
             ui.label(RichText::new(footer).color(MUTED).size(10.0));
@@ -39,24 +47,30 @@ pub fn draw(ui: &mut egui::Ui, view: &HudView, footer: Option<&str>, show_xp: bo
     })
 }
 
-/// "XP 97% · área nv 45 · você nv 39, 1 abaixo da faixa" plus a thin bar of the multiplier.
-fn xp_line(ui: &mut egui::Ui, xp: &XpView) {
-    let color = match xp.status {
-        XpStatus::Ideal => Color32::from_rgb(110, 200, 90),
-        _ if xp.multiplier >= 0.7 => Color32::from_rgb(240, 200, 80),
-        _ => WARN,
-    };
-    ui.label(RichText::new(&xp.text).color(color).size(13.0));
-    let (rect, _) =
-        ui.allocate_exact_size(egui::vec2(ui.available_width(), 4.0), egui::Sense::hover());
-    let painter = ui.painter();
-    painter.rect_filled(rect, CornerRadius::same(2), Color32::from_rgb(40, 36, 32));
-    #[allow(clippy::cast_possible_truncation)] // 0.01..=1.0
-    let fill = egui::Rect::from_min_size(
-        rect.min,
-        egui::vec2(rect.width() * xp.multiplier as f32, rect.height()),
+const XP_FULL: Color32 = Color32::from_rgb(110, 200, 90);
+const XP_HALF: Color32 = Color32::from_rgb(240, 200, 80);
+const XP_NONE: Color32 = Color32::from_rgb(225, 70, 55);
+
+/// Green at full experience, through yellow, to red as the multiplier falls.
+fn xp_color(multiplier: f64) -> Color32 {
+    #[allow(clippy::cast_possible_truncation)] // 0.0..=1.0
+    let m = multiplier.clamp(0.0, 1.0) as f32;
+    if m >= 0.5 {
+        XP_HALF.lerp_to_gamma(XP_FULL, (m - 0.5) * 2.0)
+    } else {
+        XP_NONE.lerp_to_gamma(XP_HALF, m * 2.0)
+    }
+}
+
+/// The level difference (`-3`, `0`, `+2`) in the colour of the experience it gives.
+/// Governing: ADR-0007.
+fn xp_diff(ui: &mut egui::Ui, xp: &XpView) {
+    ui.label(
+        RichText::new(xp.label())
+            .color(xp_color(xp.multiplier))
+            .size(16.0)
+            .strong(),
     );
-    painter.rect_filled(fill, CornerRadius::same(2), color);
 }
 
 /// The HUD with a banner on top and extra controls below (used to position it).
@@ -68,7 +82,7 @@ pub fn draw_with_banner(
 ) -> f32 {
     panel(ui, |ui| {
         ui.label(RichText::new(banner).color(REWARD).size(14.0).strong());
-        body(ui, view);
+        body(ui, view, None);
         extra(ui);
     })
 }
@@ -87,23 +101,27 @@ fn panel(ui: &mut egui::Ui, contents: impl FnOnce(&mut egui::Ui)) -> f32 {
     resp.response.rect.height()
 }
 
-fn body(ui: &mut egui::Ui, view: &HudView) {
+fn body(ui: &mut egui::Ui, view: &HudView, xp: Option<&XpView>) {
     match &view.current {
-        Some(step) => draw_current(ui, view, step),
+        Some(step) => draw_current(ui, view, step, xp),
         None => {
             ui.label(RichText::new("Aguardando o jogo…").color(MUTED));
         }
     }
 }
 
-fn draw_current(ui: &mut egui::Ui, view: &HudView, step: &StepView) {
+fn draw_current(ui: &mut egui::Ui, view: &HudView, step: &StepView, xp: Option<&XpView>) {
     ui.horizontal(|ui| {
         ui.label(RichText::new(&step.title).color(COPPER).size(13.0).strong());
-        if let Some(c) = &view.character {
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            if let Some(xp) = xp {
+                xp_diff(ui, xp);
+                ui.add_space(4.0);
+            }
+            if let Some(c) = &view.character {
                 ui.label(RichText::new(c).color(MUTED).size(12.0));
-            });
-        }
+            }
+        });
     });
     for task in &step.tasks {
         let color = if task.optional { MUTED } else { TEXT };

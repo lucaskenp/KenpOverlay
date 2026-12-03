@@ -9,7 +9,7 @@
       "tasks": [
         { "pt": "Fale com The Hooded One", "en": "Talk to The Hooded One" },
         { "pt": "Derrote Rathbreaker", "en": "Defeat Rathbreaker" },
-        { "pt": "Fale com Zarka", "en": "Talk to Zarka", "reward": { "kind": "item", "name": "Uncut Skill Gem (nv 5)" } },
+        { "pt": "Fale com Zarka", "en": "Talk to Zarka", "reward": { "kind": "item", "name": "Uncut Skill Gem (lvl 5)" } },
         { "pt": "Entre na caravana", "en": "Enter the caravan" }
       ]
     },
@@ -50,7 +50,7 @@
       "area": "g2_10_2",
       "tasks": [
         { "pt": "Siga os trilhos (use os desvios)", "en": "Follow the rails (use the switches)" },
-        { "pt": "Derrote Rudja", "en": "Defeat Rudja", "reward": { "kind": "item", "name": "Uncut Skill Gem (nv 6)" } },
+        { "pt": "Derrote Rudja", "en": "Defeat Rudja", "reward": { "kind": "item", "name": "Uncut Skill Gem (lvl 6)" } },
         { "pt": "Fale com Risu na jaula e volte", "en": "Talk to Risu in the cage, then go back" }
       ]
     },
@@ -68,7 +68,7 @@
       "tasks": [
         { "pt": "Abra a porta com os selos rúnicos", "en": "Open the door with the runic seals" },
         { "pt": "Suba para Halani Gates", "en": "Go up to the Halani Gates" },
-        { "pt": "Derrote Balbala (a maioria das builds pula)", "en": "Defeat Balbala (most builds skip)", "optional": true, "reward": { "kind": "item", "name": "Djinn Barya (nv 22)" } }
+        { "pt": "Derrote Balbala (a maioria das builds pula)", "en": "Defeat Balbala (most builds skip)", "optional": true, "reward": { "kind": "item", "name": "Djinn Barya (lvl 22)" } }
       ]
     },
     {
@@ -128,7 +128,7 @@
       "area": "g2_4_2",
       "tasks": [
         { "pt": "Atravesse até Buried Shrines", "en": "Cross to the Buried Shrines" },
-        { "pt": "Golden Tomb", "en": "Golden Tomb", "optional": true, "reward": { "kind": "item", "name": "Uncut Spirit Gem (nv 7)" } }
+        { "pt": "Golden Tomb", "en": "Golden Tomb", "optional": true, "reward": { "kind": "item", "name": "Uncut Spirit Gem (lvl 7)" } }
       ]
     },
     {
@@ -180,7 +180,7 @@
       "tasks": [
         { "pt": "Saqueie Fallen Dekhara perto da torre", "en": "Loot Fallen Dekhara near the tower", "reward": { "kind": "passive_points", "value": 2, "source": "Fallen Dekhara" } },
         { "pt": "Pegue a carta para o Shambrin", "en": "Take the letter for Shambrin" },
-        { "pt": "Mate os 2 abutres na área lateral", "en": "Kill the 2 vultures in the side area", "reward": { "kind": "item", "name": "Djinn Barya (nv 28)" } }
+        { "pt": "Mate os 2 abutres na área lateral", "en": "Kill the 2 vultures in the side area", "reward": { "kind": "item", "name": "Djinn Barya (lvl 28)" } }
       ]
     },
     {

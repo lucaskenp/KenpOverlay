@@ -34,7 +34,7 @@
       "area": "g1_3",
       "tags": ["optional"],
       "tasks": [
-        { "pt": "Derrote The Devourer", "en": "Defeat The Devourer", "reward": { "kind": "item", "name": "Uncut Skill Gem (nv 2)" } }
+        { "pt": "Derrote The Devourer", "en": "Defeat The Devourer", "reward": { "kind": "item", "name": "Uncut Skill Gem (lvl 2)" } }
       ]
     },
     {
@@ -43,7 +43,7 @@
       "tasks": [
         { "pt": "Encontre a Una", "en": "Find Una" },
         { "pt": "Pegue os waypoints de Grelwood, Grim Tangle e Red Vale", "en": "Get the Grelwood, Grim Tangle and Red Vale waypoints" },
-        { "pt": "Derrote Gerung, the Brambleghast", "en": "Defeat Gerung, the Brambleghast", "optional": true, "reward": { "kind": "item", "name": "Uncut Skill Gem (nv 2)" } }
+        { "pt": "Derrote Gerung, the Brambleghast", "en": "Defeat Gerung, the Brambleghast", "optional": true, "reward": { "kind": "item", "name": "Uncut Skill Gem (lvl 2)" } }
       ]
     },
     {
@@ -51,7 +51,7 @@
       "area": "g1_5",
       "tasks": [
         { "pt": "Saqueie os 3 Obelisks of Rust", "en": "Loot the 3 Obelisks of Rust" },
-        { "pt": "Derrote o Rust King (aparece no último)", "en": "Defeat the Rust King (at the last one)", "reward": { "kind": "item", "name": "Uncut Skill Gem (nv 3)" } },
+        { "pt": "Derrote o Rust King (aparece no último)", "en": "Defeat the Rust King (at the last one)", "reward": { "kind": "item", "name": "Uncut Skill Gem (lvl 3)" } },
         { "pt": "Cabana com caldeirão: derrote Areagne", "en": "Cauldron hut: defeat Areagne", "optional": true, "reward": { "kind": "item", "name": "Uncut Support Gem" } },
         { "pt": "Volte ao acampamento", "en": "Return to camp" }
       ]
@@ -95,7 +95,7 @@
       "tasks": [
         { "pt": "Derrote Draven", "en": "Defeat Draven" },
         { "pt": "Pegue a outra metade da chave", "en": "Take the other key half" },
-        { "pt": "Abra o portão memorial e derrote Lachlann", "en": "Open the memorial gate and defeat Lachlann", "reward": { "kind": "item", "name": "Anel + Uncut Skill Gem (nv 3)" } },
+        { "pt": "Abra o portão memorial e derrote Lachlann", "en": "Open the memorial gate and defeat Lachlann", "reward": { "kind": "item", "name": "Anel + Uncut Skill Gem (lvl 3)" } },
         { "pt": "Pegue o waypoint de Hunting Grounds", "en": "Get the Hunting Grounds waypoint" }
       ]
     },
@@ -121,7 +121,7 @@
       "tasks": [
         { "pt": "Ative os 3 altares pequenos", "en": "Activate the 3 small altars" },
         { "pt": "No altar grande, derrote The King in the Mists", "en": "At the big altar, defeat The King in the Mists", "reward": { "kind": "spirit", "value": 30, "source": "The King in the Mists" } },
-        { "pt": "Pegue a gema que Aoife deixa", "en": "Take the gem Aoife drops", "reward": { "kind": "item", "name": "Uncut Spirit Gem (nv 4)" } }
+        { "pt": "Pegue a gema que Aoife deixa", "en": "Take the gem Aoife drops", "reward": { "kind": "item", "name": "Uncut Spirit Gem (lvl 4)" } }
       ]
     },
     {
