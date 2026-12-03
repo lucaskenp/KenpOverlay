@@ -369,10 +369,11 @@ impl eframe::App for OverlayApp {
             }
             Mode::Hud => {
                 let view = self.session.view();
-                let show = (self.focused || self.always_visible) && view.in_campaign;
+                let xp_only = self.settings.show_xp && view.xp.is_some();
+                let show = (self.focused || self.always_visible) && (view.in_campaign || xp_only);
                 if show {
                     let footer = self.settings.show_hotkey_hint.then(|| self.footer());
-                    let height = hud::draw(ui, &view, footer.as_deref());
+                    let height = hud::draw(ui, &view, footer.as_deref(), self.settings.show_xp);
                     self.resize_to(&ctx, egui::vec2(hud::WIDTH, height + 2.0));
                 }
                 show

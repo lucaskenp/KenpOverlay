@@ -7,6 +7,7 @@
 use std::collections::BTreeSet;
 
 use vibe_core::guide::{Element, GuideEngine, GuideSettings, RewardKind, Step};
+use vibe_core::xp::{XpStatus, xp_band};
 use vibe_core::{Change, GameState, parse_line};
 use vibe_data::Areas;
 
@@ -22,6 +23,17 @@ pub struct HudView {
     pub upcoming: Vec<StepView>,
     pub missed: Vec<String>,
     pub level_gap: Option<f32>,
+    /// Experience band for the current area (none in towns, hideouts or before the log is read).
+    pub xp: Option<XpView>,
+}
+
+/// One line telling how much experience the character gets in this area (ADR-0007).
+#[derive(Debug, Clone, PartialEq)]
+pub struct XpView {
+    pub text: String,
+    pub status: XpStatus,
+    /// Level-difference multiplier, 0.01..=1.0.
+    pub multiplier: f64,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -219,7 +231,36 @@ impl Session {
                 .collect(),
             missed: self.engine.missed().map(|s| self.short_title(s)).collect(),
             level_gap,
+            xp: self.xp_view(),
         }
+    }
+
+    fn xp_view(&self) -> Option<XpView> {
+        let level = self.state.active().map(|c| c.level).filter(|l| *l > 0)?;
+        let area = self.state.area()?;
+        // No monsters in towns and hideouts: nothing to say there.
+        let town = self.areas.get(&area.id).is_some_and(|a| a.town);
+        if town || area.id.starts_with("hideout") || area.level == 0 {
+            return None;
+        }
+        let b = xp_band(level, area.level);
+        let pct = (b.multiplier * 100.0).round();
+        let text = match b.status {
+            XpStatus::Ideal => format!("XP cheio · área nv {} · você nv {level}", area.level),
+            XpStatus::Above => format!(
+                "XP {pct}% · você nv {level}, {} acima da área (nv {})",
+                b.effective_difference, area.level
+            ),
+            XpStatus::Below => format!(
+                "XP {pct}% · área nv {} · você nv {level}, {} abaixo da faixa",
+                area.level, b.effective_difference
+            ),
+        };
+        Some(XpView {
+            text,
+            status: b.status,
+            multiplier: b.multiplier,
+        })
     }
 
     fn area_name(&self, step: &Step) -> String {
@@ -480,6 +521,51 @@ mod tests {
         assert_eq!(s.view().current.unwrap().tasks[0].text, "texto s2");
         assert!(path.exists());
         let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    fn xp_line_follows_area_and_level() {
+        let mut s = session(None);
+        s.on_lines(
+            &lines(&[
+                &format!("{P} : Ana (Druid) is now level 7"),
+                &format!("{P} Generating level 2 area \"G1_2\""),
+            ]),
+            true,
+            0,
+        );
+        let xp = s.view().xp.unwrap();
+        assert_eq!(xp.status, XpStatus::Above);
+        assert!(
+            xp.text.starts_with("XP 11% · você nv 7, 5 acima"),
+            "{}",
+            xp.text
+        );
+        // Towns and hideouts: no line.
+        s.on_lines(
+            &lines(&[&format!("{P} Generating level 2 area \"G1_town\"")]),
+            false,
+            1,
+        );
+        assert!(s.view().xp.is_none());
+        s.on_lines(
+            &lines(&[&format!("{P} Generating level 65 area \"HideoutFelled\"")]),
+            false,
+            2,
+        );
+        assert!(s.view().xp.is_none());
+        // Endgame map, slightly under-levelled: full XP even outside the campaign.
+        s.on_lines(
+            &lines(&[
+                &format!("{P} : Ana (Druid) is now level 78"),
+                &format!("{P} Generating level 80 area \"MapOasis\""),
+            ]),
+            false,
+            3,
+        );
+        let v = s.view();
+        assert!(!v.in_campaign);
+        assert_eq!(v.xp.unwrap().status, XpStatus::Ideal);
     }
 
     #[test]

@@ -5,7 +5,9 @@
 
 use eframe::egui::{self, Color32, CornerRadius, Frame, Margin, RichText, Stroke};
 
-use crate::session::{HudView, RewardIcon, StepView};
+use vibe_core::xp::XpStatus;
+
+use crate::session::{HudView, RewardIcon, StepView, XpView};
 
 pub const WIDTH: f32 = 380.0;
 
@@ -19,13 +21,42 @@ const WARN: Color32 = Color32::from_rgb(255, 110, 90);
 const ITEM: Color32 = Color32::from_rgb(196, 190, 180);
 
 /// Draws the HUD and returns the height it used. `footer` (the hotkey reminder) is optional.
-pub fn draw(ui: &mut egui::Ui, view: &HudView, footer: Option<&str>) -> f32 {
+/// Outside the campaign only the experience line is drawn (when `show_xp`).
+pub fn draw(ui: &mut egui::Ui, view: &HudView, footer: Option<&str>, show_xp: bool) -> f32 {
     panel(ui, |ui| {
-        body(ui, view);
+        if view.in_campaign {
+            body(ui, view);
+        }
+        if show_xp && let Some(xp) = &view.xp {
+            if view.in_campaign {
+                ui.add_space(2.0);
+            }
+            xp_line(ui, xp);
+        }
         if let Some(footer) = footer {
             ui.label(RichText::new(footer).color(MUTED).size(10.0));
         }
     })
+}
+
+/// "XP 97% · área nv 45 · você nv 39, 1 abaixo da faixa" plus a thin bar of the multiplier.
+fn xp_line(ui: &mut egui::Ui, xp: &XpView) {
+    let color = match xp.status {
+        XpStatus::Ideal => Color32::from_rgb(110, 200, 90),
+        _ if xp.multiplier >= 0.7 => Color32::from_rgb(240, 200, 80),
+        _ => WARN,
+    };
+    ui.label(RichText::new(&xp.text).color(color).size(13.0));
+    let (rect, _) =
+        ui.allocate_exact_size(egui::vec2(ui.available_width(), 4.0), egui::Sense::hover());
+    let painter = ui.painter();
+    painter.rect_filled(rect, CornerRadius::same(2), Color32::from_rgb(40, 36, 32));
+    #[allow(clippy::cast_possible_truncation)] // 0.01..=1.0
+    let fill = egui::Rect::from_min_size(
+        rect.min,
+        egui::vec2(rect.width() * xp.multiplier as f32, rect.height()),
+    );
+    painter.rect_filled(fill, CornerRadius::same(2), color);
 }
 
 /// The HUD with a banner on top and extra controls below (used to position it).

@@ -5,6 +5,11 @@ código.
 
 ## 1. Barra de faixa de XP (pedido em 2026-12-03)
 
+**FEITO em 2026-12-03.** A regra veio da Path of Exile 2 Wiki e está no ADR-0007, que substitui a pesquisa abaixo.
+Não existe bônus de catch-up: o "bônus" é a folga para baixo. O código está em `crates/core/src/xp.rs`, `session.rs`
+(`XpView`) e `hud.rs` (`xp_line`). Também aparece nos mapas, sozinha, e liga ou desliga no menu ("Mostrar faixa de XP").
+O texto abaixo fica como histórico.
+
 **Objetivo:** uma linha na parte de baixo do HUD dizendo se o personagem está na faixa ideal de XP para a área atual, e
 quantos níveis está fora dela.
 
@@ -57,6 +62,9 @@ ZIP portátil, e o app avisa quando há versão nova e se atualiza sozinho.
 Plano:
 1. **Repositório:** `git init`, `.gitignore` já ignora `target/` e `references/`, licença MIT e o `NOTICE.md` existente.
    **Decisão do autor (2026-12-03): repositório público.** O app consulta as releases sem token.
+   **Feito em 2026-12-03:** https://github.com/lucaskenp/KenpOverlay, branch `main`. Os commits usam, só neste
+   repositório, a identidade `lucaskenp <82121749+lucaskenp@users.noreply.github.com>`, para não expor o nome real.
+   Falta: GitHub Actions de release, atualizador e ADR de rede (passos 2 a 5).
 2. **Build pelo GitHub Actions** em cada tag `vX.Y.Z`:
    - runner `windows-latest`, `cargo build --release --locked`;
    - `cargo test` e `clippy` antes do build;
@@ -76,7 +84,60 @@ Plano:
    (`winget install --id GitHub.cli`; não estava instalado em 2026-12-03), `gh auth login`, e a decisão sobre
    assinatura de código do Windows (sem ela o SmartScreen avisa na primeira execução; o Guia do Exilado também não assina).
 
-## 3. Outras pendências já conhecidas
+## 3. Builds de influenciadores no Build Planner do jogo (pedido em 2026-12-03)
+
+**Objetivo:** com um botão no menu, baixar o arquivo de build de um influenciador (Mobalytics, Maxroll, poe.ninja),
+colocá-lo no Build Planner do jogo e, depois, verificar se o autor atualizou a build e trocar pela versão nova.
+
+Fatos (pesquisa de 2026-12-03):
+- O jogo lê arquivos `.build` (JSON, formato descrito na
+  [documentação de desenvolvedor da GGG](https://ru.pathofexile.com/developer/docs/game)) da pasta
+  `Documentos\My Games\Path of Exile 2\BuildPlanner`. No jogo: árvore de passivas → botão Build Planner (canto superior
+  esquerdo) → escolher a build.
+- O [Mobalytics](https://mobalytics.gg/poe-2/guides/build-files) tem o download do arquivo na seção "Build Planner
+  Export" de cada guia; o [poe.ninja](https://poe.ninja/posts/poe2-build-planner-prototype) gera o arquivo a partir de
+  qualquer personagem; o [Maxroll](https://maxroll.gg/poe2/news/poe2planner-character-import-feature) tem o próprio planner.
+- Nenhuma fonte confirmou um arquivo "por ato". O guia do influenciador pode ter vários arquivos (leveling, endgame).
+- Conforme a GGG: só gravamos um arquivo numa pasta que o jogo lê, como os filtros de loot. Nada na memória do jogo.
+
+Proposta:
+1. No menu, "Builds": o jogador cola o link do guia uma vez. O app encontra o link de download do `.build`, baixa,
+   valida o JSON e grava na pasta `BuildPlanner`, guardando a origem e um hash.
+2. Botão "Verificar atualizações": uma requisição por build. Se o hash mudou, mostra "build atualizada" e troca o
+   arquivo, guardando o anterior em `BuildPlanner\backup\`.
+3. Começar pelo poe.ninja ou por links diretos de `.build`, que são estáveis. Ler a página do Mobalytics ou do Maxroll
+   para achar o link quebra quando o site muda: isolar num módulo por site, com teste usando a página salva.
+4. ADR estendendo a lista de hosts de rede (ADR-0005). Sem polling automático: só por botão, como o autor pediu.
+5. A conferir antes: os termos de uso do Mobalytics e do Maxroll sobre download automatizado.
+
+## 4. Detectar patch novo e extrair dados do jogo (pedido em 2026-12-03)
+
+**Objetivo:** quando o jogo atualizar (ex.: 1.0 em 11/12/2026), o KenpOverlay avisa, e o Claude atualiza `data/` e
+revisa o guia a partir dos próprios arquivos do jogo, sem o autor precisar pesquisar.
+
+Parte A, detectar a atualização (simples, sem dúvida de regras):
+- Ler o `buildid` em `steamapps\appmanifest_2694490.acf` (Steam) e/ou a versão no `Client.txt`. Se mudou desde a
+  última execução, o HUD mostra "Jogo atualizado: o guia pode estar desatualizado".
+
+Parte B, extrair dados dos arquivos instalados (datamining):
+- Os dados ficam nos *bundles* da pasta do jogo, em tabelas `.datc64`. Destas sai a base do guia:
+  - `WorldAreas`: ID, nome, ato, nível, se é cidade;
+  - `Quests` e `QuestRewards`: missões e recompensas.
+
+  Isso basta para gerar `data/areas.json` e as recompensas dos atos novos (Atos 5 e 6 da 1.0).
+- **O que não está nos arquivos:** a rota recomendada, a ordem, as dicas e o que vale pular. Isso continua sendo
+  escrito no `guide/act-N.json`, mas a partir dos dados extraídos, com bem menos pesquisa.
+- Caminhos possíveis, do mais simples ao mais trabalhoso:
+  1. **Importar de quem já extrai** (poe2db, exports da comunidade no formato RePoE): sai poucas horas depois do
+     patch, e o ADR-0004 já aceita o poe2db como fonte. Um `xtask import-*` a mais.
+  2. **Extrair localmente** com ferramentas da comunidade (ex.: poe-dat-viewer e os schemas das tabelas). Os bundles
+     usam compressão Oodle, que depende da DLL que o próprio jogo instala. Mais frágil a cada patch.
+- **Regras:** só se leem arquivos instalados em disco, com o jogo fechado ou não, sem tocar no processo do jogo; isso
+  não fere o ADR-0002. Mesmo assim, extrair dados dos arquivos do jogo é zona cinzenta nos termos de uso da GGG
+  (sites como o poe2db fazem isso abertamente, sem problema conhecido). Registrar num ADR antes de implementar o
+  caminho 2.
+
+## 5. Outras pendências já conhecidas
 
 - Testar no jogo os cliques do menu, a troca de atalhos e o arrastar do HUD.
 - Modo de captura automática das janelas (SPEC-0005 REQ "Modo de teste sem o jogo").

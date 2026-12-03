@@ -5,6 +5,7 @@
 pub mod character;
 pub mod guide;
 pub mod log;
+pub mod xp;
 
 pub use character::{AreaInfo, Change, Character, GameState};
 pub use log::{LogEvent, LogLine, LogTime, normalize_area_id, parse_line};

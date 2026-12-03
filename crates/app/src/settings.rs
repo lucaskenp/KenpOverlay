@@ -115,6 +115,8 @@ impl Default for Hotkeys {
     }
 }
 
+// Independent on/off options the player toggles in the menu, not a state machine.
+#[allow(clippy::struct_excessive_bools)]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
@@ -124,6 +126,8 @@ pub struct Settings {
     pub hud_pos: Option<[f32; 2]>,
     /// Hotkey reminder line at the bottom of the HUD (off: the HUD stays compact).
     pub show_hotkey_hint: bool,
+    /// Experience band line (ADR-0007). Also shown alone in maps, outside the campaign.
+    pub show_xp: bool,
     pub hotkeys: Hotkeys,
 }
 
@@ -134,6 +138,7 @@ impl Default for Settings {
             league_start: true,
             hud_pos: None,
             show_hotkey_hint: false,
+            show_xp: true,
             hotkeys: Hotkeys::default(),
         }
     }

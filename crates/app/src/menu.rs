@@ -94,6 +94,15 @@ impl MenuState {
                 {
                     action = MenuAction::Changed;
                 }
+                if ui
+                    .checkbox(
+                        &mut settings.show_xp,
+                        "Mostrar faixa de XP (também nos mapas)",
+                    )
+                    .changed()
+                {
+                    action = MenuAction::Changed;
+                }
                 ui.horizontal(|ui| {
                     if ui.button("Posicionar HUD").clicked() {
                         action = MenuAction::MoveHud;
