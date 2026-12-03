@@ -2,3 +2,5 @@
 target/
 references/
 .claude/
+dist/
+.update/

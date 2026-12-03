@@ -1,0 +1,34 @@
+# Governing: ADR-0008 (signed releases on vX.Y.Z tags), ADR-0006, SPEC-0006 REQ "Release assinada".
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Tag matches Cargo.toml
+        run: cargo run -p xtask --locked -- check-tag "$env:TAG"
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - run: cargo build --release --locked -p kenp-overlay
+      - name: Package and sign
+        env:
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+        run: cargo run -p xtask --locked -- dist --sign
+      - name: Publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" dist/* --verify-tag --title "KenpOverlay $TAG" --generate-notes

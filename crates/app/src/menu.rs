@@ -1,11 +1,13 @@
 //! Settings menu: guide options, HUD position, hotkeys, quit.
 //!
 //! Governing: SPEC-0005 REQ "Atalhos" (configurable, blank = disabled), REQ "Janelas de overlay"
-//! (edit mode to move the HUD, position persisted).
+//! (edit mode to move the HUD, position persisted); SPEC-0006 (update notice; install only on
+//! the player's click).
 
 use eframe::egui::{self, Color32, CornerRadius, Event, Frame, Margin, RichText, Stroke};
 
 use crate::settings::{KeyChord, Settings, vk_for};
+use crate::updates::UpdateState;
 
 pub const WIDTH: f32 = 480.0;
 
@@ -23,6 +25,8 @@ pub enum MenuAction {
     Changed,
     MoveHud,
     ResetHudPosition,
+    CheckUpdates,
+    InstallUpdate,
     Quit,
 }
 
@@ -45,7 +49,12 @@ impl MenuState {
     }
 
     /// Draws the menu; returns the action and the height used.
-    pub fn draw(&mut self, ui: &mut egui::Ui, settings: &mut Settings) -> (MenuAction, f32) {
+    pub fn draw(
+        &mut self,
+        ui: &mut egui::Ui,
+        settings: &mut Settings,
+        updates: &UpdateState,
+    ) -> (MenuAction, f32) {
         let mut action = MenuAction::None;
         if self.capturing.is_some() {
             if let Some(a) = self.capture_key(ui, settings) {
@@ -113,23 +122,13 @@ impl MenuState {
                 });
 
                 section(ui, "Atalhos (só funcionam com o jogo em foco)");
-                egui::Grid::new("hotkeys")
-                    .num_columns(3)
-                    .spacing([12.0, 6.0])
-                    .show(ui, |ui| {
-                        for (which, label) in [
-                            (Which::Next, "Próximo passo"),
-                            (Which::Prev, "Passo anterior"),
-                            (Which::Menu, "Abrir este menu"),
-                        ] {
-                            if let Some(a) = self.hotkey_row(ui, settings, which, label) {
-                                action = a;
-                            }
-                            ui.end_row();
-                        }
-                    });
-                if let Some(err) = &self.error {
-                    ui.label(RichText::new(err).color(WARN).size(12.0));
+                if let Some(a) = self.hotkeys_section(ui, settings) {
+                    action = a;
+                }
+
+                section(ui, "Atualizações");
+                if let Some(a) = updates_section(ui, settings, updates) {
+                    action = a;
                 }
 
                 ui.add_space(6.0);
@@ -149,6 +148,33 @@ impl MenuState {
                 });
             });
         (action, resp.response.rect.height())
+    }
+
+    fn hotkeys_section(
+        &mut self,
+        ui: &mut egui::Ui,
+        settings: &mut Settings,
+    ) -> Option<MenuAction> {
+        let mut action = None;
+        egui::Grid::new("hotkeys")
+            .num_columns(3)
+            .spacing([12.0, 6.0])
+            .show(ui, |ui| {
+                for (which, label) in [
+                    (Which::Next, "Próximo passo"),
+                    (Which::Prev, "Passo anterior"),
+                    (Which::Menu, "Abrir este menu"),
+                ] {
+                    if let Some(a) = self.hotkey_row(ui, settings, which, label) {
+                        action = Some(a);
+                    }
+                    ui.end_row();
+                }
+            });
+        if let Some(err) = &self.error {
+            ui.label(RichText::new(err).color(WARN).size(12.0));
+        }
+        action
     }
 
     fn hotkey_row(
@@ -229,6 +255,42 @@ impl MenuState {
         }
         None
     }
+}
+
+fn updates_section(
+    ui: &mut egui::Ui,
+    settings: &mut Settings,
+    updates: &UpdateState,
+) -> Option<MenuAction> {
+    let mut action = None;
+    if ui
+        .checkbox(
+            &mut settings.check_updates,
+            "Procurar atualizações ao iniciar",
+        )
+        .changed()
+    {
+        action = Some(MenuAction::Changed);
+    }
+    let color = match updates {
+        UpdateState::Available(_) => COPPER,
+        UpdateState::Failed(_) => WARN,
+        _ => MUTED,
+    };
+    ui.label(RichText::new(updates.label()).color(color).size(12.0));
+    ui.horizontal(|ui| {
+        if updates.available().is_some() {
+            if ui
+                .button(RichText::new("Atualizar agora").color(COPPER))
+                .clicked()
+            {
+                action = Some(MenuAction::InstallUpdate);
+            }
+        } else if !updates.busy() && ui.button("Procurar agora").clicked() {
+            action = Some(MenuAction::CheckUpdates);
+        }
+    });
+    action
 }
 
 fn section(ui: &mut egui::Ui, title: &str) {

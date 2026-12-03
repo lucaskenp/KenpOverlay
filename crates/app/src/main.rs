@@ -1,7 +1,8 @@
 //! KenpOverlay: overlay for Path of Exile 2 (campaign HUD and settings menu).
 //!
 //! Governing: ADR-0001 (egui + glow overlay), ADR-0002 (log + focus only; hotkeys only while the
-//! game is focused), SPEC-0001, SPEC-0002, SPEC-0005.
+//! game is focused), ADR-0008 (update check and signed self-update), SPEC-0001, SPEC-0002,
+//! SPEC-0005, SPEC-0006.
 //!
 //! Options (development):
 //!   --client-log <path>      use this Client.txt instead of auto-detecting it
@@ -20,6 +21,7 @@ mod progress;
 mod session;
 mod settings;
 mod tray;
+mod updates;
 
 use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, Sender, channel};
@@ -36,6 +38,7 @@ use crate::progress::ProgressStore;
 use crate::session::Session;
 use crate::settings::Settings;
 use crate::tray::{Tray, TrayAction};
+use crate::updates::{UpdateMsg, UpdateState};
 
 const TITLE: &str = "KenpOverlay";
 const HOTKEY_NEXT: i32 = 1;
@@ -44,6 +47,11 @@ const HOTKEY_MENU: i32 = 3;
 const LOG_POLL: Duration = Duration::from_millis(500);
 const RECHECK_FOR: Duration = Duration::from_secs(1);
 const RECHECK_EVERY: Duration = Duration::from_millis(100);
+/// After an update, how long the new instance waits for the old one to exit.
+const OLD_INSTANCE_WAIT: Duration = Duration::from_secs(10);
+/// The startup update check waits this long, so it does not compete with the window setup
+/// (loading the TLS stack during the first frames made the menu lose its size and position).
+const UPDATE_CHECK_DELAY: Duration = Duration::from_secs(3);
 /// Distance of the default HUD position from the top-right corner.
 const DEFAULT_MARGIN: [f32; 2] = [24.0, 110.0];
 
@@ -51,6 +59,7 @@ enum Msg {
     Lines { lines: Vec<String>, initial: bool },
     Win(WinEvent),
     Tray(TrayAction),
+    Update(UpdateMsg),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -167,7 +176,11 @@ struct OverlayApp {
     settings_path: Option<PathBuf>,
     menu: MenuState,
     /// Kept alive so the icon stays in the tray.
-    _tray: Option<Tray>,
+    tray: Option<Tray>,
+    updates: UpdateState,
+    /// The startup check is still to be made (see [`UPDATE_CHECK_DELAY`]).
+    check_pending: bool,
+    tx: Sender<Msg>,
     rx: Receiver<Msg>,
     start: Instant,
     mode: Mode,
@@ -236,6 +249,57 @@ impl OverlayApp {
                 Msg::Win(WinEvent::Hotkey(_)) => {}
                 Msg::Tray(TrayAction::OpenMenu) => self.set_mode(Mode::Menu),
                 Msg::Tray(TrayAction::Quit) => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
+                Msg::Update(m) => self.on_update(m, ctx),
+            }
+        }
+    }
+
+    fn update_sender(&self, ctx: &egui::Context) -> impl Fn(UpdateMsg) + Send + 'static {
+        let (tx, ctx) = (self.tx.clone(), ctx.clone());
+        move |m| {
+            let _ = tx.send(Msg::Update(m));
+            ctx.request_repaint();
+        }
+    }
+
+    fn check_updates(&mut self, ctx: &egui::Context) {
+        self.updates = UpdateState::Checking;
+        updates::spawn_check(self.update_sender(ctx));
+    }
+
+    fn install_update(&mut self, ctx: &egui::Context) {
+        let UpdateState::Available(release) = &self.updates else {
+            return;
+        };
+        let release = release.clone();
+        match std::env::current_exe() {
+            Ok(exe) => {
+                self.updates = UpdateState::Working(vibe_net::Stage::Downloading);
+                updates::spawn_install(release, exe, self.update_sender(ctx));
+            }
+            Err(e) => self.updates = UpdateState::Failed(e.to_string()),
+        }
+    }
+
+    fn on_update(&mut self, msg: UpdateMsg, ctx: &egui::Context) {
+        self.updates.on_msg(msg);
+        if let (Some(v), Some(tray)) = (self.updates.available(), &mut self.tray) {
+            tray.show_update(&v.to_string());
+        }
+        if self.updates == UpdateState::Installed {
+            // Same arguments; the new instance waits for this one to exit (see `main`).
+            let restarted = std::env::current_exe().and_then(|exe| {
+                std::process::Command::new(exe)
+                    .args(std::env::args().skip(1))
+                    .spawn()
+            });
+            match restarted {
+                Ok(_) => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
+                Err(_) => {
+                    self.updates = UpdateState::Failed(
+                        "Atualizado, mas não reiniciou: abra o KenpOverlay de novo.".into(),
+                    );
+                }
             }
         }
     }
@@ -283,7 +347,7 @@ impl OverlayApp {
     }
 
     fn draw_menu(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
-        let (action, height) = self.menu.draw(ui, &mut self.settings);
+        let (action, height) = self.menu.draw(ui, &mut self.settings, &self.updates);
         self.resize_to(ctx, egui::vec2(menu::WIDTH, height + 2.0));
         match action {
             MenuAction::None => {}
@@ -295,6 +359,8 @@ impl OverlayApp {
                 self.position_pending = true;
                 self.apply_settings();
             }
+            MenuAction::CheckUpdates => self.check_updates(ctx),
+            MenuAction::InstallUpdate => self.install_update(ctx),
             MenuAction::Quit => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
         }
     }
@@ -352,6 +418,15 @@ impl eframe::App for OverlayApp {
         self.frames += 1;
         let ctx = ui.ctx().clone();
         self.drain(&ctx);
+        if self.check_pending {
+            let waited = self.start.elapsed();
+            if waited >= UPDATE_CHECK_DELAY {
+                self.check_pending = false;
+                self.check_updates(&ctx);
+            } else {
+                ctx.request_repaint_after(UPDATE_CHECK_DELAY.saturating_sub(waited));
+            }
+        }
         self.place_window(&ctx);
         if self.window.is_none() && self.frames >= 2 {
             self.window = win::OverlayWindow::find(TITLE);
@@ -406,7 +481,22 @@ impl eframe::App for OverlayApp {
 
 fn main() -> eframe::Result {
     let args = parse_args();
+    if let Ok(exe) = std::env::current_exe() {
+        vibe_net::update::cleanup_old(&exe, OLD_INSTANCE_WAIT);
+    }
     progress::migrate_legacy_dir();
+    let settings_path = args.settings_file.clone().or_else(Settings::default_path);
+    let settings = Settings::load(settings_path.as_deref());
+    let session = load_session(&args, &settings);
+    let log_path = args
+        .client_log
+        .clone()
+        .or_else(vibe_platform::find_client_log);
+    run(args, settings, settings_path, session, log_path)
+}
+
+/// Areas, guide and saved progress. A broken install stops here with the list of problems.
+fn load_session(args: &Args, settings: &Settings) -> Session {
     let root = data_root();
     let areas = match load_areas(&root.join("data/areas.json")) {
         Ok(a) => a,
@@ -419,9 +509,7 @@ fn main() -> eframe::Result {
             panic!("guide has problems:\n{}", list.join("\n"));
         }
     };
-    let settings_path = args.settings_file.clone().or_else(Settings::default_path);
-    let settings = Settings::load(settings_path.as_deref());
-    let session = Session::new(
+    Session::new(
         steps,
         areas,
         ProgressStore::open(
@@ -429,13 +517,17 @@ fn main() -> eframe::Result {
                 .clone()
                 .or_else(ProgressStore::default_path),
         ),
-        guide_settings(&settings),
-    );
-    let log_path = args
-        .client_log
-        .clone()
-        .or_else(vibe_platform::find_client_log);
+        guide_settings(settings),
+    )
+}
 
+fn run(
+    args: Args,
+    settings: Settings,
+    settings_path: Option<PathBuf>,
+    session: Session,
+    log_path: Option<PathBuf>,
+) -> eframe::Result {
     let viewport = egui::ViewportBuilder::default()
         .with_title(TITLE)
         .with_inner_size([hud::WIDTH, 200.0])
@@ -467,17 +559,23 @@ fn main() -> eframe::Result {
                     ctx.request_repaint();
                 })
             };
-            let ctx = cc.egui_ctx.clone();
-            win::spawn_watcher(&args.target_class, hotkey_list(&settings), move |ev| {
-                let _ = tx.send(Msg::Win(ev));
-                ctx.request_repaint();
-            });
+            {
+                let (tx, ctx) = (tx.clone(), cc.egui_ctx.clone());
+                win::spawn_watcher(&args.target_class, hotkey_list(&settings), move |ev| {
+                    let _ = tx.send(Msg::Win(ev));
+                    ctx.request_repaint();
+                });
+            }
+            let check_pending = settings.check_updates;
             Ok(Box::new(OverlayApp {
                 session,
                 settings,
                 settings_path,
                 menu: MenuState::default(),
-                _tray: tray,
+                tray,
+                updates: UpdateState::Idle,
+                check_pending,
+                tx,
                 rx,
                 start: Instant::now(),
                 mode: if args.open_menu {

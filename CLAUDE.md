@@ -21,7 +21,10 @@ cargo fmt --all --check
 cargo run --release -p vibe-platform --example read_client_log -- --follow-secs 60   # lê o Client.txt real
 cargo run --release -p kenp-overlay                      # o KenpOverlay (HUD + menu)
 cargo run --release -p kenp-overlay -- --client-log <arquivo> --always-visible --progress-file <tmp.json> --settings-file <tmp2.json>   # testar sem o jogo (--open-menu abre o menu)
+cargo run -p xtask -- dist [--sign]                      # ZIP da release em dist/ (precisa do build release; --sign lê MINISIGN_SECRET_KEY)
 ```
+
+Release: subir a versão em `Cargo.toml` e enviar a tag `vX.Y.Z`; o `release.yml` testa, assina e publica (ADR-0008).
 
 O HUD aparece só com o PoE2 em foco e só na campanha (fica escondido em hideout e mapas). Progresso e configurações ficam em `%APPDATA%\KenpOverlay\` (`progress.json`, `settings.json`). O menu abre com `Ctrl+Shift+O` (com o jogo em foco) ou pelo ícone na bandeja. Para conferir mudanças visuais, capture a tela; a fonte padrão do egui não tem "★" nem setas.
 
@@ -29,8 +32,9 @@ Crates:
 - `crates/app`: o overlay (`session.rs` tem a lógica testável; `hud.rs` só desenha);
 - `crates/core`: puro (parser do log, `GameState`, motor do guia);
 - `crates/data`: carrega e valida `data/` e `guide/`;
+- `crates/net`: toda a rede (ADR-0005), hoje só a verificação de versão e a atualização assinada (ADR-0008);
 - `crates/platform`: localiza e lê o `Client.txt`; `win.rs` cuida do foco do jogo, dos atalhos e dos estilos da janela;
-- `xtask`: imports de dados.
+- `xtask`: imports de dados e empacotamento da release.
 
 `spikes/` fica fora do workspace.
 

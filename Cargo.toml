@@ -1,7 +1,7 @@
 # Governing: ADR-0006 (workspace with a pure, testable core; reproducible build)
 [workspace]
 resolver = "3"
-members = ["crates/app", "crates/core", "crates/data", "crates/platform", "xtask"]
+members = ["crates/app", "crates/core", "crates/data", "crates/net", "crates/platform", "xtask"]
 # Spikes are throwaway experiments with their own lockfiles.
 exclude = ["spikes", "references"]
 
@@ -14,6 +14,7 @@ publish = false
 [workspace.dependencies]
 vibe-core = { path = "crates/core" }
 vibe-data = { path = "crates/data" }
+vibe-net = { path = "crates/net" }
 vibe-platform = { path = "crates/platform" }
 
 [workspace.lints.rust]

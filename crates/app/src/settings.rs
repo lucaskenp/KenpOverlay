@@ -128,6 +128,8 @@ pub struct Settings {
     pub show_hotkey_hint: bool,
     /// Experience band line (ADR-0007). Also shown alone in maps, outside the campaign.
     pub show_xp: bool,
+    /// One request to the GitHub releases at startup (ADR-0008); off = no network at all.
+    pub check_updates: bool,
     pub hotkeys: Hotkeys,
 }
 
@@ -139,6 +141,7 @@ impl Default for Settings {
             hud_pos: None,
             show_hotkey_hint: false,
             show_xp: true,
+            check_updates: true,
             hotkeys: Hotkeys::default(),
         }
     }

@@ -7,7 +7,9 @@ código.
 
 **FEITO em 2026-12-03.** A regra veio da Path of Exile 2 Wiki e está no ADR-0007, que substitui a pesquisa abaixo.
 Não existe bônus de catch-up: o "bônus" é a folga para baixo. O código está em `crates/core/src/xp.rs`, `session.rs`
-(`XpView`) e `hud.rs` (`xp_line`). Também aparece nos mapas, sozinha, e liga ou desliga no menu ("Mostrar faixa de XP").
+(`XpView`) e `hud.rs` (`xp_diff`). Também aparece nos mapas, sozinha, e liga ou desliga no menu ("Mostrar faixa de XP").
+Revisto com o autor em 2026-12-03: em vez de linha e barra, o HUD mostra só a diferença de nível (`-3`, `0`, `+2`)
+ao lado do personagem, na cor do XP (verde = cheio, até vermelho).
 O texto abaixo fica como histórico.
 
 **Objetivo:** uma linha na parte de baixo do HUD dizendo se o personagem está na faixa ideal de XP para a área atual, e
@@ -55,6 +57,18 @@ um guia diz que a mecânica é a mesma, mas sem fonte oficial.
 5. Conferir no jogo com um personagem real e mostrar a captura ao autor.
 
 ## 2. Publicar no GitHub com releases e atualização automática (pedido em 2026-12-03)
+
+**CÓDIGO FEITO em 2026-12-03** (ADR-0008, SPEC-0006):
+- `crates/net` (`vibe-net`) é o único módulo de rede: verificação de versão, download e instalação verificada;
+- `xtask keygen | check-tag | dist [--sign]` monta o ZIP, o `SHA256SUMS` e a assinatura minisign;
+- `.github/workflows/ci.yml` (cada push) e `release.yml` (cada tag `vX.Y.Z`);
+- o menu tem a seção "Atualizações", e a bandeja mostra "Nova versão X disponível".
+
+A chave pública está em `crates/net/src/update.pub`; a secreta em `%USERPROFILE%\.kenpoverlay\minisign.key`.
+**Falta (depende do autor):** guardar um backup da chave secreta, cadastrar o segredo `MINISIGN_SECRET_KEY` no
+GitHub e enviar a primeira tag (`v0.1.0`). A troca de versão pelo app só pode ser testada de ponta a ponta quando
+houver duas releases.
+O texto abaixo fica como histórico.
 
 **Objetivo:** o autor joga com a versão estável enquanto o Claude desenvolve a próxima. Cada release no GitHub traz o
 ZIP portátil, e o app avisa quando há versão nova e se atualiza sozinho.
