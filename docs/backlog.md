@@ -100,6 +100,12 @@ Plano:
 
 ## 3. Builds de influenciadores no Build Planner do jogo (pedido em 2026-12-03)
 
+**CÓDIGO FEITO em 2026-12-03** (ADR-0009, SPEC-0007), pelo caminho "importar o arquivo baixado" escolhido pelo autor:
+`crates/platform/src/builds.rs` (validação, ZIP, instalação com backup), `shell.rs` (Documentos, Downloads, abrir
+link) e a seção "Builds" do menu (`crates/app/src/builds.rs`). Testar sem mexer nas pastas reais:
+`--build-planner-dir <pasta> --downloads-dir <pasta>`. **Falta:** conferir no jogo que o Build Planner lê as builds
+instaladas. O texto abaixo fica como histórico.
+
 **Objetivo:** com um botão no menu, baixar o arquivo de build de um influenciador (Mobalytics, Maxroll, poe.ninja),
 colocá-lo no Build Planner do jogo e, depois, verificar se o autor atualizou a build e trocar pela versão nova.
 
@@ -114,7 +120,25 @@ Fatos (pesquisa de 2026-12-03):
 - Nenhuma fonte confirmou um arquivo "por ato". O guia do influenciador pode ter vários arquivos (leveling, endgame).
 - Conforme a GGG: só gravamos um arquivo numa pasta que o jogo lê, como os filtros de loot. Nada na memória do jogo.
 
-Proposta:
+Pesquisa de 2026-12-03 (2ª rodada), que **derruba a premissa de "links estáveis"**:
+- [Documentação da GGG](https://www.pathofexile.com/developer/docs/game): formato "Version: 1 (Experimental)"; só
+  `name` é obrigatório (`author`, `link`, `description`, `ascendancy`, `passives`, `skills`, `inventory_slots` são
+  opcionais). O jogo tem um *File Watcher* na pasta `BuildPlanner` e precisa de pelo menos um `.build` válido para
+  mostrar o botão. Não cita limite de tamanho nem regra de nome.
+- **Inscrição oficial:** a mesma página diz que, ao se inscrever numa build pelo site (`pathofexile2.com/my-account/builds`,
+  exige login), o jogo a carrega sozinho. Se os influenciadores publicarem lá, a atualização já vem da GGG, sem código nosso.
+- **Mobalytics:** o botão "Download Build File" abre um modal e **monta um ZIP no navegador** (blob) com dados da API
+  GraphQL privada (`mobalytics.gg/api/poe-2/v1/graphql/query`). Não existe URL de arquivo. Ex.: o guia Ice Shot
+  Deadeye gerou `0.5.5 Fubgun Ice Shot Deadeye.zip` (13 KB) com `Early - ….build` dentro (um `.build` por etapa).
+- **poe.ninja:** também gera o `.build` no navegador, num diálogo com opções, a partir de um personagem. Sem URL estável.
+- **Maxroll:** não exporta `.build`.
+- **Termos de uso do Mobalytics** ([mobalytics.gg/terms](https://mobalytics.gg/terms), "Last Updated: July 23, 2026"),
+  lidos em 2026-12-03: proíbem acessar ou baixar conteúdo "through the use of any engine, software, tool, agent" que
+  não seja um navegador comum, e proíbem engenharia reversa do software deles. Ou seja, **usar a API GraphQL pelo app
+  fere os termos**. O autor tinha escolhido esse caminho; ficou parado até nova decisão (pedir autorização ao
+  Mobalytics, ou importar o arquivo baixado pelo navegador).
+
+Proposta original (antes da pesquisa acima):
 1. No menu, "Builds": o jogador cola o link do guia uma vez. O app encontra o link de download do `.build`, baixa,
    valida o JSON e grava na pasta `BuildPlanner`, guardando a origem e um hash.
 2. Botão "Verificar atualizações": uma requisição por build. Se o hash mudou, mostra "build atualizada" e troca o

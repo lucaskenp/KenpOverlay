@@ -2,10 +2,13 @@
 //!
 //! Governing: SPEC-0005 REQ "Atalhos" (configurable, blank = disabled), REQ "Janelas de overlay"
 //! (edit mode to move the HUD, position persisted); SPEC-0006 (update notice; install only on
-//! the player's click).
+//! the player's click); SPEC-0007 (Build Planner files from Downloads).
 
 use eframe::egui::{self, Color32, CornerRadius, Event, Frame, Margin, RichText, Stroke};
 
+use vibe_platform::builds::PackageStatus;
+
+use crate::builds::{Builds, status_label};
 use crate::settings::{KeyChord, Settings, vk_for};
 use crate::updates::UpdateState;
 
@@ -27,6 +30,12 @@ pub enum MenuAction {
     ResetHudPosition,
     CheckUpdates,
     InstallUpdate,
+    RescanBuilds,
+    /// Index into `Builds::found`.
+    InstallBuild(usize),
+    /// Index into `Builds::installed`.
+    RemoveBuild(usize),
+    OpenGuide(usize),
     Quit,
 }
 
@@ -54,6 +63,7 @@ impl MenuState {
         ui: &mut egui::Ui,
         settings: &mut Settings,
         updates: &UpdateState,
+        builds: &Builds,
     ) -> (MenuAction, f32) {
         let mut action = MenuAction::None;
         if self.capturing.is_some() {
@@ -123,6 +133,11 @@ impl MenuState {
 
                 section(ui, "Atalhos (só funcionam com o jogo em foco)");
                 if let Some(a) = self.hotkeys_section(ui, settings) {
+                    action = a;
+                }
+
+                section(ui, "Builds (Build Planner do jogo)");
+                if let Some(a) = builds_section(ui, builds) {
                     action = a;
                 }
 
@@ -290,6 +305,95 @@ fn updates_section(
             action = Some(MenuAction::CheckUpdates);
         }
     });
+    action
+}
+
+fn builds_section(ui: &mut egui::Ui, builds: &Builds) -> Option<MenuAction> {
+    let mut action = None;
+    let small = |t: &str| RichText::new(t).color(MUTED).size(12.0);
+    if !builds.game_ready() {
+        ui.label(small(
+            "Abra o jogo uma vez para ele criar a pasta My Games\\Path of Exile 2.",
+        ));
+        return None;
+    }
+    ui.label(small(
+        "Baixe a build no site do guia (no Mobalytics: \"Download Build File\") e ela aparece aqui.",
+    ));
+    if builds.found.is_empty() {
+        let text = if builds.has_downloads() {
+            "Nenhuma build baixada nos últimos 14 dias."
+        } else {
+            "Pasta Downloads não encontrada."
+        };
+        ui.label(small(text));
+    }
+    egui::Grid::new("found-builds")
+        .num_columns(2)
+        .spacing([12.0, 4.0])
+        .show(ui, |ui| {
+            for (i, (pkg, status)) in builds.found.iter().enumerate() {
+                let n = pkg.builds.len();
+                ui.label(format!(
+                    "{} · {n} {}",
+                    pkg.file_label(),
+                    if n == 1 { "build" } else { "builds" }
+                ));
+                ui.horizontal(|ui| {
+                    let installed = *status == PackageStatus::Installed;
+                    let color = if installed { MUTED } else { COPPER };
+                    ui.label(RichText::new(status_label(*status)).color(color));
+                    if !installed {
+                        let label = if *status == PackageStatus::Update {
+                            "Atualizar"
+                        } else {
+                            "Instalar"
+                        };
+                        if ui.small_button(label).clicked() {
+                            action = Some(MenuAction::InstallBuild(i));
+                        }
+                    }
+                });
+                ui.end_row();
+            }
+        });
+    if ui.small_button("Procurar de novo").clicked() {
+        action = Some(MenuAction::RescanBuilds);
+    }
+    if let Some((text, error)) = &builds.message {
+        let color = if *error { WARN } else { COPPER };
+        ui.label(RichText::new(text).color(color).size(12.0));
+    }
+    if !builds.installed.is_empty() {
+        ui.label(small("Instaladas:"));
+        egui::ScrollArea::vertical()
+            .max_height(150.0)
+            .show(ui, |ui| {
+                egui::Grid::new("installed-builds")
+                    .num_columns(2)
+                    .spacing([12.0, 4.0])
+                    .show(ui, |ui| {
+                        for (i, b) in builds.installed.iter().enumerate() {
+                            let author = b
+                                .author
+                                .as_deref()
+                                .map_or(String::new(), |a| format!(" · {a}"));
+                            ui.label(format!("{}{author}", b.name));
+                            ui.horizontal(|ui| {
+                                if b.https_link().is_some()
+                                    && ui.small_button("Abrir guia").clicked()
+                                {
+                                    action = Some(MenuAction::OpenGuide(i));
+                                }
+                                if ui.small_button("Remover").clicked() {
+                                    action = Some(MenuAction::RemoveBuild(i));
+                                }
+                            });
+                            ui.end_row();
+                        }
+                    });
+            });
+    }
     action
 }
 

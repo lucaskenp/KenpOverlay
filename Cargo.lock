@@ -3136,8 +3136,10 @@ dependencies = [
 name = "vibe-platform"
 version = "0.1.0"
 dependencies = [
+ "serde_json",
  "vibe-core",
  "windows",
+ "zip",
 ]
 
 [[package]]

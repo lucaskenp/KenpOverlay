@@ -1,8 +1,8 @@
 //! KenpOverlay: overlay for Path of Exile 2 (campaign HUD and settings menu).
 //!
 //! Governing: ADR-0001 (egui + glow overlay), ADR-0002 (log + focus only; hotkeys only while the
-//! game is focused), ADR-0008 (update check and signed self-update), SPEC-0001, SPEC-0002,
-//! SPEC-0005, SPEC-0006.
+//! game is focused), ADR-0008 (update check and signed self-update), ADR-0009 (Build Planner
+//! files), SPEC-0001, SPEC-0002, SPEC-0005, SPEC-0006, SPEC-0007.
 //!
 //! Options (development):
 //!   --client-log <path>      use this Client.txt instead of auto-detecting it
@@ -12,9 +12,12 @@
 //!   --progress-file <path>   save guide progress here instead of %APPDATA%
 //!   --settings-file <path>   save settings here instead of %APPDATA%
 //!   --open-menu              start with the settings menu open
+//!   --build-planner-dir <p>  use this `BuildPlanner` folder instead of the one in Documents
+//!   --downloads-dir <path>   look for downloaded builds here instead of Downloads
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod builds;
 mod hud;
 mod menu;
 mod progress;
@@ -33,6 +36,7 @@ use vibe_data::{load_areas, load_guide, repo_root};
 use vibe_platform::LogTailer;
 use vibe_platform::win::{self, Hotkey, WinEvent};
 
+use crate::builds::Builds;
 use crate::menu::{MenuAction, MenuState};
 use crate::progress::ProgressStore;
 use crate::session::Session;
@@ -81,6 +85,8 @@ struct Args {
     progress_file: Option<PathBuf>,
     settings_file: Option<PathBuf>,
     open_menu: bool,
+    build_planner_dir: Option<PathBuf>,
+    downloads_dir: Option<PathBuf>,
 }
 
 fn parse_args() -> Args {
@@ -92,6 +98,8 @@ fn parse_args() -> Args {
         progress_file: None,
         settings_file: None,
         open_menu: false,
+        build_planner_dir: None,
+        downloads_dir: None,
     };
     let mut it = std::env::args().skip(1);
     while let Some(arg) = it.next() {
@@ -102,6 +110,8 @@ fn parse_args() -> Args {
             "--progress-file" => a.progress_file = it.next().map(PathBuf::from),
             "--settings-file" => a.settings_file = it.next().map(PathBuf::from),
             "--open-menu" => a.open_menu = true,
+            "--build-planner-dir" => a.build_planner_dir = it.next().map(PathBuf::from),
+            "--downloads-dir" => a.downloads_dir = it.next().map(PathBuf::from),
             "--exit-after-secs" => {
                 a.exit_after = it
                     .next()
@@ -178,6 +188,7 @@ struct OverlayApp {
     /// Kept alive so the icon stays in the tray.
     tray: Option<Tray>,
     updates: UpdateState,
+    builds: Builds,
     /// The startup check is still to be made (see [`UPDATE_CHECK_DELAY`]).
     check_pending: bool,
     tx: Sender<Msg>,
@@ -216,6 +227,9 @@ impl OverlayApp {
             self.position_pending = mode == Mode::Hud;
             self.mode = mode;
             self.menu.reset();
+            if mode == Mode::Menu {
+                self.builds.refresh();
+            }
             self.recheck();
         }
     }
@@ -347,7 +361,9 @@ impl OverlayApp {
     }
 
     fn draw_menu(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
-        let (action, height) = self.menu.draw(ui, &mut self.settings, &self.updates);
+        let (action, height) = self
+            .menu
+            .draw(ui, &mut self.settings, &self.updates, &self.builds);
         self.resize_to(ctx, egui::vec2(menu::WIDTH, height + 2.0));
         match action {
             MenuAction::None => {}
@@ -361,6 +377,13 @@ impl OverlayApp {
             }
             MenuAction::CheckUpdates => self.check_updates(ctx),
             MenuAction::InstallUpdate => self.install_update(ctx),
+            MenuAction::RescanBuilds => {
+                self.builds.message = None;
+                self.builds.refresh();
+            }
+            MenuAction::InstallBuild(i) => self.builds.install(i),
+            MenuAction::RemoveBuild(i) => self.builds.remove(i),
+            MenuAction::OpenGuide(i) => self.builds.open_guide(i),
             MenuAction::Quit => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
         }
     }
@@ -567,6 +590,11 @@ fn run(
                 });
             }
             let check_pending = settings.check_updates;
+            let mut builds =
+                Builds::new(args.build_planner_dir.clone(), args.downloads_dir.clone());
+            if args.open_menu {
+                builds.refresh();
+            }
             Ok(Box::new(OverlayApp {
                 session,
                 settings,
@@ -574,6 +602,7 @@ fn run(
                 menu: MenuState::default(),
                 tray,
                 updates: UpdateState::Idle,
+                builds,
                 check_pending,
                 tx,
                 rx,
